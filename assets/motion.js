@@ -28,33 +28,44 @@
     { shop: "Verma General Store", no: "SALE-02107", tag: "GST 5%", rate: 5, kind: "local", rows: [["Basmati Rice 5 kg", "2 x 320.00", 640], ["Sunflower Oil 1 L", "6 x 155.00", 930], ["Tea Leaf 500 g", "3 x 180.00", 540], ["Sugar 1 kg", "10 x 44.00", 440]] },
     { shop: "Mehta Electricals", no: "SALE-00093", tag: "IGST 18%", rate: 18, kind: "central", rows: [["LED Bulb 9W", "120 x 80.00", 9600], ["Extension Board", "40 x 180.00", 7200], ["Switch 6A", "200 x 25.00", 5000], ["MCB 16A", "30 x 160.00", 4800]] }
   ];
-  var app = $(".app-ui[data-live]"), cur = 0, timer = null, savedTimer = null;
+  var apps = $$(".app-ui[data-live]"), screenEl = $(".laptop-screen"), cur = 0, timer = null, saveTimer = null, soonTimer = null, totalTimer = null;
 
   function renderApp(i) {
     var b = bills[i]; cur = i;
     var taxable = b.rows.reduce(function (a, r) { return a + r[2]; }, 0);
     var tax = taxable * b.rate / 100, total = Math.round(taxable + tax);
-    $("[data-shop]", app).textContent = b.shop;
-    $("[data-no]", app).textContent = b.no;
-    $("[data-tag]", app).textContent = b.tag;
-    $("[data-items]", app).innerHTML = b.rows.map(function (r, k) {
+    var taxLabel = b.kind === "central" ? "IGST " + b.rate + "%" : "SGST " + b.rate / 2 + "% + CGST " + b.rate / 2 + "%";
+    var itemsHtml = b.rows.map(function (r, k) {
       return "<div class='app-item' style='--i:" + k + "'><div><b>" + r[0] + "</b><span>" + r[1] + "</span></div><span class='amt'>\u20b9" + inr(r[2]) + "</span></div>";
     }).join("");
-    var taxLabel = b.kind === "central" ? "IGST " + b.rate + "%" : "SGST " + b.rate / 2 + "% + CGST " + b.rate / 2 + "%";
-    $("[data-sum]", app).innerHTML = "<div><span>Taxable value</span><span>\u20b9" + inr(taxable) + "</span></div><div><span>" + taxLabel + "</span><span>\u20b9" + inr(tax) + "</span></div><div class='tot'><span>Total</span><span data-total>\u20b9" + inr(total) + "</span></div>";
-    app.classList.remove("run", "saved"); void app.offsetWidth; app.classList.add("run");
-    clearTimeout(savedTimer);
-    if (reduce) { app.classList.add("saved"); return; }
-    var tot = $("[data-total]", app);
-    tot.textContent = "\u20b90.00";
-    setTimeout(function () { countTo(tot, total, 800, function (v) { return "\u20b9" + inr(v); }); }, 1900);
-    savedTimer = setTimeout(function () { app.classList.add("saved"); }, 3300);
+    var sumHtml = "<div><span>Taxable value</span><span>\u20b9" + inr(taxable) + "</span></div><div><span>" + taxLabel + "</span><span>\u20b9" + inr(tax) + "</span></div><div class='tot'><span>Total</span><span data-total>\u20b9" + inr(total) + "</span></div>";
+    apps.forEach(function (app) {
+      $("[data-shop]", app).textContent = b.shop;
+      $("[data-no]", app).textContent = b.no;
+      $("[data-tag]", app).textContent = b.tag;
+      $("[data-items]", app).innerHTML = itemsHtml;
+      $("[data-sum]", app).innerHTML = sumHtml;
+      app.classList.remove("run", "saved"); void app.offsetWidth; app.classList.add("run");
+    });
+    clearTimeout(saveTimer); clearTimeout(soonTimer); clearTimeout(totalTimer);
+    if (screenEl) screenEl.classList.remove("is-soon");
+    if (reduce) {
+      apps.forEach(function (app) { app.classList.add("saved"); });
+      if (screenEl) screenEl.classList.add("is-soon");
+      return;
+    }
+    apps.forEach(function (app) { $("[data-total]", app).textContent = "\u20b90.00"; });
+    totalTimer = setTimeout(function () {
+      apps.forEach(function (app) { countTo($("[data-total]", app), total, 800, function (v) { return "\u20b9" + inr(v); }); });
+    }, 1900);
+    saveTimer = setTimeout(function () { apps.forEach(function (app) { app.classList.add("saved"); }); }, 3300);
+    soonTimer = setTimeout(function () { if (screenEl) screenEl.classList.add("is-soon"); }, 4200);
   }
   function next() { renderApp((cur + 1) % bills.length); }
-  function play() { stop(); if (!reduce) timer = setInterval(next, 6500); }
+  function play() { stop(); if (!reduce) timer = setInterval(next, 8200); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
 
-  if (app) {
+  if (apps.length) {
     renderApp(0);
     play();
     document.addEventListener("visibilitychange", function () { document.hidden ? stop() : play(); });
