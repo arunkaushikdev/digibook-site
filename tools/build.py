@@ -1,0 +1,345 @@
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+NAME = "Digibook"
+SITE = "https://arunkaushikdev.github.io/digibook-site/"
+
+def form(fid, compact=False):
+    biz = ["Pharmacy / medical store", "Distributor / stockist", "Wholesale", "Retail shop", "Manufacturer", "Other"]
+    cur = ["MARG", "Tally", "Busy", "Excel or register", "Another software", "No software yet"]
+    opts = lambda xs: "".join(f'<option>{x}</option>' for x in xs)
+    return f'''<form data-lead novalidate id="{fid}">
+  <div class="form-grid">
+    <div class="field" data-name="your name"><label for="{fid}-name">Your name</label><input id="{fid}-name" name="name" autocomplete="name" required><span class="msg"></span></div>
+    <div class="field" data-name="your shop or company name"><label for="{fid}-biz">Shop or company</label><input id="{fid}-biz" name="business" autocomplete="organization" required><span class="msg"></span></div>
+    <div class="field" data-name="a mobile number"><label for="{fid}-phone">Mobile number</label><input id="{fid}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="msg"></span></div>
+    <div class="field" data-name="your email"><label for="{fid}-email">Email</label><input id="{fid}-email" name="email" type="email" autocomplete="email" required><span class="msg"></span></div>
+    <div class="field" data-name="your city"><label for="{fid}-city">City</label><input id="{fid}-city" name="city" autocomplete="address-level2"><span class="msg"></span></div>
+    <div class="field" data-name="business type"><label for="{fid}-type">Type of business</label><select id="{fid}-type" name="business_type">{opts(biz)}</select><span class="msg"></span></div>
+    <div class="field full" data-name="current software"><label for="{fid}-cur">What do you use for billing today? <span class="opt">(optional)</span></label><select id="{fid}-cur" name="current_software">{opts(cur)}</select><span class="msg"></span></div>
+    <div class="field full" data-name="a message"><label for="{fid}-msg">Anything we should know? <span class="opt">(optional)</span></label><textarea id="{fid}-msg" name="message" placeholder="Number of bills a day, godowns, special reports you need..."></textarea><span class="msg"></span></div>
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  </div>
+  <div class="form-status" role="status" aria-live="polite"></div>
+  <div class="form-actions" style="margin-top:16px"><button class="btn green" type="submit">Request access</button><small>We reply within one working day.</small></div>
+</form>'''
+
+NAV = [("index.html", "Home"), ("features.html", "Features"), ("about.html", "About"), ("contact.html", "Contact")]
+
+def page(fname, title, desc, body, extra_head=""):
+    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a>' for h, t in NAV)
+    html = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
+<meta name="theme-color" content="#f2f5f3">
+<link rel="canonical" href="{SITE}{"" if fname == "index.html" else fname}">
+<meta property="og:url" content="{SITE}{"" if fname == "index.html" else fname}"><meta property="og:site_name" content="{NAME}">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+{extra_head}</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark">D</span>{NAME}</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">{nav}<a class="btn sm" href="contact.html" data-demo style="color:#fff;border-bottom:1.5px solid var(--ink)">Get early access</a></nav>
+</div></header>
+<main>
+{body}
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div><a class="brand" href="index.html"><span class="brand-mark">D</span>{NAME}</a><p style="margin-top:12px;max-width:38ch">Stock aur GST, dono aasaan. GST billing and stock app for Indian shops and distributors, on your own phone.</p></div>
+  <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="features.html#pharma">For pharmacies</a></li><li><a href="contact.html">Get early access</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="mailto:arun.idevs@gmail.com">arun.idevs@gmail.com</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="terms.html#refunds">Refunds and cancellation</a></li></ul></div>
+  <div class="legal">&copy; 2026 {NAME}, a product of Arun Datt Kaushik. All product names and trademarks belong to their owners. <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></div>
+</div></footer>
+<div class="m-cta"><a class="btn green" href="contact.html" data-demo>Get early access</a></div>
+<dialog id="demo-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-top"><div><h2 id="dlg-title">Get early access</h2><p>Tell us about your shop. We will send you the app and show you how it fits your business.</p></div><button class="close" aria-label="Close" type="button">&times;</button></div>
+  <div class="dlg-body">{form("demo")}</div>
+</dialog>
+<script src="assets/site.js" defer></script>
+<script src="assets/motion.js" defer></script>
+</body>
+</html>'''
+    (ROOT / fname).write_text(html)
+
+bill = '''<div class="bill" aria-label="Sample GST tax invoice">
+  <div class="bill-top"><div><strong>Sharma Medical Store</strong><span>Tax Invoice SALE-00418 &middot; 11 Nov 2026</span></div><span class="bill-tag">Local sale &middot; GST 12%</span></div>
+  <table><thead><tr><th>Item</th><th>Batch / Exp</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>
+    <tr style="--i:0"><td>Paracetamol 500mg<span class="sub">HSN 3004</span></td><td>B2291 &middot; 08/27</td><td class="r num">10</td><td class="r num">&#8377;312.00</td></tr>
+    <tr style="--i:1"><td>Azithromycin 250mg<span class="sub">HSN 3004 &middot; Sch H</span></td><td>AZ118 &middot; <span class="exp-soon">02/27</span></td><td class="r num">6</td><td class="r num">&#8377;468.00</td></tr>
+    <tr style="--i:2"><td>ORS Powder<span class="sub">HSN 3004</span></td><td>OR771 &middot; 11/27</td><td class="r num">12</td><td class="r num">&#8377;216.00</td></tr>
+    <tr style="--i:3"><td>Cetirizine 10mg<span class="sub">HSN 3004</span></td><td>CT405 &middot; 05/28</td><td class="r num">20</td><td class="r num">&#8377;180.00</td></tr>
+  </tbody></table>
+  <div class="bill-foot">
+    <div style="--j:0"><span>Taxable value</span><span class="num">&#8377;1,176.00</span></div>
+    <div style="--j:1"><span>SGST 6% + CGST 6%</span><span class="num">&#8377;141.12</span></div>
+    <div class="total" style="--j:2"><span>Invoice total</span><span class="num">&#8377;1,317.00</span></div>
+  </div>
+  <div class="stamp" aria-hidden="true">SAVED</div>
+</div>'''
+
+home = f'''<section class="hero"><div class="wrap">
+  <div class="hero-copy">
+    <h1>Billing, stock and GST for your counter.</h1>
+    <p class="lead">{NAME} is an Android app for pharmacies, distributors and shops. Bill in a few taps, keep stock and accounts straight, and keep every record on your own phone.</p>
+    <div class="hero-cta"><a class="btn green" href="contact.html" data-demo>Get early access</a><a class="btn ghost" href="features.html">See all features</a></div>
+    <p class="hero-note">Works without internet. Your data stays on your phone.</p>
+  </div>
+  <div class="bill-wrap">{bill}
+    <div class="bill-tabs" role="group" aria-label="Sample bills">
+      <button type="button" class="on" aria-selected="true">Pharmacy</button><button type="button" aria-selected="false">Retail</button><button type="button" aria-selected="false">Distributor</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="proof"><div class="wrap">
+  <div><b>GST ready</b><span>CGST, SGST and IGST on every bill</span></div>
+  <div><b>Batch and expiry</b><span>First-expiry-first-out selling</span></div>
+  <div><b>Phone first</b><span>Bill from the counter, in a few taps</span></div>
+  <div><b>Offline</b><span>No cloud account, no lost internet</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>Everything a shop runs on, in one program</h2><p class="lead">From the first sale of the day to the GST return at month end.</p></div>
+  <div class="rows">
+    <div class="row"><div class="intro"><h3>Sell</h3><p>Fast bills with the right tax and the right batch.</p></div>
+      <ul><li>Sale bills, quotations, orders and delivery challans</li><li>Sales types for local and central GST slabs</li><li>Party history on screen while you bill</li><li>Credit and debit notes, sale and purchase returns</li></ul></div>
+    <div class="row"><div class="intro"><h3>Buy and stock</h3><p>Know what you hold, where, and until when.</p></div>
+      <ul><li>Purchase entry with batch, expiry, MRP and rates</li><li>Godowns and stock transfers</li><li>Stock adjustment, re-order and minimum stock</li><li>Barcode labels and item master with HSN</li></ul></div>
+    <div class="row"><div class="intro"><h3>Accounts</h3><p>Ledgers that match how your CA works.</p></div>
+      <ul><li>Ledger master with bill-wise opening balances</li><li>Receipts, payments, cash and bank books</li><li>Expenses, contra, journal and cheques</li><li>Bank reconciliation, TDS and TCS</li></ul></div>
+    <div class="row"><div class="intro"><h3>Report</h3><p>Numbers you can hand over as they are.</p></div>
+      <ul><li>GSTR-1 and GSTR-3B for filing, e-invoice register</li><li>Outstanding, party statements and ageing</li><li>Stock status and expiry reports</li><li>Profit and loss, sales and purchase books</li></ul></div>
+  </div>
+  <p style="margin-top:28px"><a class="btn ghost" href="features.html">Explore every feature</a></p>
+</div></section>
+
+<section class="sec tint" id="pharma"><div class="wrap split">
+  <div class="copy">
+    <h2>Made for chemists who cannot afford an expired strip</h2>
+    <p class="lead">Every batch carries its expiry. The bill picks the earliest-expiring stock first, and warns you before you sell something risky.</p>
+    <ul class="checks">
+      <li><b>First-expiry-first-out</b> batch selection on every sale</li>
+      <li><b>Expired and near-expiry batches</b> are marked in red and amber</li>
+      <li><b>Schedule H, H1 and narcotic</b> items flagged, with doctor and patient details on the bill</li>
+      <li><b>Party-wise control</b> over which scheduled drugs a customer may be billed</li>
+    </ul>
+  </div>
+  <div class="panel" aria-label="Batch picker example">
+    <div class="panel-head"><span>Batches for Azithromycin 250mg</span><span class="num" style="font-weight:400;color:var(--ink-2)">Stock 94</span></div>
+    <table><thead><tr><th>Batch</th><th>Expiry</th><th class="r">Qty</th><th class="r">MRP</th></tr></thead><tbody>
+      <tr><td>AZ099 <span class="pill bad">Expired</span></td><td class="num">12/26</td><td class="r num">8</td><td class="r num">&#8377;81</td></tr>
+      <tr><td>AZ118 <span class="pill warn">Under 90 days</span></td><td class="num">02/27</td><td class="r num">34</td><td class="r num">&#8377;78</td></tr>
+      <tr><td>AZ204 <span class="pill ok">Next to sell</span></td><td class="num">09/27</td><td class="r num">52</td><td class="r num">&#8377;78</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+  <div class="panel" aria-label="Ledger example">
+    <div class="panel-head"><span>Ledger: Gupta Medical Hall</span><span class="pill info">Credit limit &#8377;50,000</span></div>
+    <div class="credit"><div class="credit-row"><span>Credit used</span><b class="num"><span class="credit-used">&#8377;16,370</span> of &#8377;50,000</b></div><div class="credit-bar"><i></i></div></div>
+    <table><thead><tr><th>Bill</th><th>Date</th><th class="r">Days</th><th class="r">Balance</th></tr></thead><tbody>
+      <tr><td>SALE-00377</td><td class="num">14 Oct</td><td class="r num">28</td><td class="r num">&#8377;8,420 Dr</td></tr>
+      <tr><td>SALE-00402</td><td class="num">02 Nov</td><td class="r num">9</td><td class="r num">&#8377;12,950 Dr</td></tr>
+      <tr><td>RCPT-0091</td><td class="num">06 Nov</td><td class="r num">5</td><td class="r num">&#8377;5,000 Cr</td></tr>
+    </tbody></table>
+  </div>
+  <div class="copy">
+    <h2>Know who owes you, before you bill</h2>
+    <p class="lead">Open a party and see balance, due amount, last sale, last receipt and pending bills. Set credit limits and credit days once, and billing respects them.</p>
+    <div class="kbd-line"><span>Credit limit</span><span>Credit days</span><span>Bill-wise dues</span></div>
+  </div>
+</div></section>
+
+<section class="sec tint"><div class="wrap">
+  <div class="sec-head"><h2>Fits the way your shop works</h2></div>
+  <div class="segs">
+    <div class="seg"><h3>Pharmacies</h3><p>Batch, expiry, schedule drugs and prescription details, built in.</p></div>
+    <div class="seg"><h3>Distributors and wholesalers</h3><p>Party-wise rates, schemes, credit control and bill-wise outstanding.</p></div>
+    <div class="seg"><h3>Retail shops</h3><p>Quick POS billing, barcode labels and simple stock counts.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+  <div class="copy">
+    <h2>Your data stays with you</h2>
+    <p class="lead">{NAME} stores everything on your phone. There is no cloud account to sign up for, no outage that stops billing, and nobody else reads your sales.</p>
+  </div>
+  <ul class="checks">
+    <li><b>Works offline</b>, so a day without internet still ends with all bills saved</li>
+    <li><b>Staff logins with PIN</b> and roles: owner, accountant, salesman, store keeper, viewer</li>
+    <li><b>Backups</b> you control, saved to the place you choose</li>
+    <li><b>Restore</b> a backup on a new phone and carry on</li>
+  </ul>
+</div></section>
+
+<section class="sec tint"><div class="wrap split">
+  <div class="copy">
+    <h2>Free to start, no ads for 3 months</h2>
+    <p class="lead">Use {NAME} with no ads for your first three months. After that it stays free with ads, and an ad-free subscription is one tap away.</p>
+  </div>
+  <ul class="checks">
+    <li><b>No ads</b> for the first 3 months after you install</li>
+    <li><b>Free with ads</b> after that, with every feature still available</li>
+    <li><b>Ad-free subscription</b>, monthly or yearly, billed through Google Play</li>
+  </ul>
+</div></section>
+
+<section class="sec cta"><div class="wrap">
+  <div><h2>See it on your own kind of business</h2><p>Ask for early access. Tell us about your shop and we will show you how your bills look here.</p></div>
+  <a class="btn" href="contact.html" data-demo>Get early access</a>
+</div></section>'''
+page("index.html", f"{NAME}: GST invoice billing, stock and accounts for Indian shops", "Android app for pharmacies, distributors and shops: GST billing, batch and expiry, ledgers and reports. Works offline, data stays on your phone.", home)
+
+def feat(title, intro, items, anchor=""):
+    lis = "".join(f"<li>{i}</li>" for i in items)
+    return f'<div class="row"{f" id=\"{anchor}\"" if anchor else ""}><div class="intro"><h3>{title}</h3><p>{intro}</p></div><ul>{lis}</ul></div>'
+
+features = f'''<section class="hero" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
+  <h1 style="font-size:clamp(38px,5.5vw,64px)">Every feature, in plain words</h1>
+  <p class="lead">What {NAME} does today, grouped by the job you are doing.</p>
+</div></div></section>
+<section class="sec" style="padding-top:24px"><div class="wrap"><div class="rows">
+{feat("Billing", "The counter screen, built for speed.", ["Sale bills with item search, batch picker and live stock", "Purchase bills and returns", "Quotations, sale orders and delivery challans", "Credit notes and debit notes against the original bill", "Export bills as PDF, Excel or CSV, with your own template", "Round-off on the final amount"])}
+{feat("GST and tax", "Right tax on every line, ready for your CA.", ["CGST and SGST for local sales, IGST for central sales", "Sales types with a tax slab per bill, plus item-wise HSN tax", "GSTIN, place of supply and state-wise tax handling", "TDS and TCS on bills", "GSTR-1 and GSTR-3B as portal-ready JSON", "E-invoice register"])}
+{feat("Pharmacy tools", "For stores where expiry and schedules matter.", ["Batch-wise stock with expiry and MRP", "First-expiry-first-out batch selection", "Expired and near-expiry batches highlighted", "Schedule H, H1 and narcotic flags on items", "Doctor, patient and prescription number on the bill", "Party-wise rules on which scheduled drugs can be sold"], "pharma")}
+{feat("Items and stock", "Know exactly what is on the shelf.", ["Item master with HSN, packing, unit, rack, company and salt", "Rate A, B and C, purchase rate, MRP and minimum margin", "Minimum, maximum and re-order levels", "Godowns, stock transfers and stock adjustment", "Barcode labels", "Free-quantity and discount schemes"])}
+{feat("Parties and ledgers", "Customers and suppliers, with their full story.", ["Create ledger with address, GST, licence and credit details", "Bill-wise opening balances", "Credit limit and credit days", "Party statements with balance and pending bills", "Bill tagging by route or salesman"])}
+{feat("Accounts", "Daily books without a separate accounting package.", ["Receipts and payments against bills", "Cash book and bank book", "Expenses, contra, journal and cheque register", "Bank reconciliation", "Party statements and outstanding", "Profit and loss"])}
+{feat("Reports", "Open a report and get your answer.", ["Sales and purchase books", "Stock status and expiry reports", "Outstanding and ageing by party", "Profit and loss", "Re-order list", "Export the numbers you need as PDF, Excel or CSV"])}
+{feat("Control and safety", "Your shop, your rules.", ["Staff users with PIN sign-in", "Roles: owner, accountant, salesman, store keeper, viewer", "Each role sees and does only what it is allowed to", "Backup and restore", "Several companies in one app", "Reminders for stock, dues and expiry"])}
+</div></div></section>
+<section class="sec cta"><div class="wrap">
+  <div><h2>Missing something you need?</h2><p>Tell us through the contact form. If your shop needs a report or a flow we do not have, we want to know.</p></div>
+  <a class="btn" href="contact.html" data-demo>Get early access</a>
+</div></section>'''
+page("features.html", f"Features | {NAME}", "Billing, GST, batch and expiry, godowns, ledgers, reports and staff roles. See everything Digibook does.", features)
+
+about = f'''<section class="hero" style="padding-bottom:32px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
+  <h1 style="font-size:clamp(38px,5.5vw,64px)">Software that thinks like a shopkeeper</h1>
+  <p class="lead">We build {NAME} for the people who run Indian counters: chemists, stockists, wholesalers and retailers.</p>
+</div></div></section>
+<section class="sec" style="padding-top:24px"><div class="wrap split" style="align-items:start">
+  <div class="prose">
+    <p>Most billing software for Indian shops grew up on the desktop, and the best of it taught a generation of shopkeepers how a proper bill, ledger and stock book work. We kept what works: the flows, the terms and the accounts your CA already knows.</p>
+    <p>Then we built it for the phone in your pocket, with a clear screen, fast search, and a design that does not make a new employee afraid of the software.</p>
+    <p><strong>You should own your records.</strong> {NAME} keeps your data on your own phone, so it keeps working when the internet does not, and nobody can switch it off.</p>
+    <p>We are an independent team. When you tell us something is missing, we want to hear it.</p>
+  </div>
+  <div class="facts" style="grid-template-columns:1fr">
+    <div><b>Built for Indian GST</b><p>CGST, SGST and IGST, HSN codes, place of supply, TDS and TCS.</p></div>
+    <div><b>Built for the phone</b><p>Big tap targets and quick search, so billing never waits.</p></div>
+    <div><b>Your data, your phone</b><p>Offline by design, with backups you control.</p></div>
+    <div><b>Direct support</b><p>Talk to the people who build it.</p></div>
+  </div>
+</div></section>
+<section class="sec cta"><div class="wrap">
+  <div><h2>Let's talk about your shop</h2><p>Tell us what you sell and what you use today. We will show you the app on your kind of bills.</p></div>
+  <a class="btn" href="contact.html" data-demo>Get early access</a>
+</div></section>'''
+page("about.html", f"About us | {NAME}", "Digibook is a GST billing, stock and accounts app built for Indian chemists, distributors and shops.", about)
+
+contact = f'''<section class="sec" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap contact-grid">
+  <div class="contact-side">
+    <h1 style="font-size:clamp(38px,5vw,60px)">Get early access</h1>
+    <p class="lead">Share a few details and we will reply within one working day with the app and a walk-through.</p>
+    <dl>
+      <div><dt>Email</dt><dd><a href="mailto:arun.idevs@gmail.com">arun.idevs@gmail.com</a></dd></div>
+      <div><dt>What happens next</dt><dd>We write back, ask about your shop, and show the app with your kind of bills. No payment, no pressure.</dd></div>
+      <div><dt>Switching from MARG, Tally or Busy?</dt><dd>Say so in the form. We will tell you what we can bring across.</dd></div>
+    </dl>
+  </div>
+  <div class="form-card">{form("contact")}</div>
+</div></section>'''
+page("contact.html", f"Contact | {NAME}", "Get early access to Digibook. Share your shop details and we will reply within one working day.", contact)
+
+
+def legal(fname, title, desc, heading, updated, sections):
+    toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in sections)
+    body = "".join(f'<section id="{i}"><h2>{t}</h2>{b}</section>' for i, t, b in sections)
+    html = f"""<section class="sec plain" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+  <div class="legal-head"><h1 style="font-size:clamp(36px,5vw,56px)">{heading}</h1><p class="lead" style="font-size:16px">Last updated {updated}</p></div>
+  <div class="legal-grid">
+    <nav class="legal-toc" aria-label="On this page"><b>On this page</b><ol>{toc}</ol></nav>
+    <article class="legal-body">{body}</article>
+  </div>
+</div></section>"""
+    page(fname, title, desc, html)
+
+UPDATED = "8 December 2026"
+PRIVACY = [
+ ("who", "Who we are", """<p>{NAME} (GST Invoice Billing - Digibook) is a billing, stock and accounts app for Android, made by Arun Datt Kaushik ("we", "us"). This policy covers the {NAME} app and this website.</p>
+ <p>Questions or requests about your data: <a href="mailto:arun.idevs@gmail.com">arun.idevs@gmail.com</a>.</p>"""),
+ ("short", "The short version", """<ul>
+ <li>Your business data (items, parties, bills, ledgers, reports) is stored <strong>on your own phone</strong>. We do not receive it, and we cannot read it.</li>
+ <li>There is no account to create and no {NAME} server that holds your data.</li>
+ <li>When ads are shown, they are served by Google AdMob, which may use your device's advertising ID.</li>
+ <li>If you fill a form on this website, we receive what you type, and we use it to contact you about {NAME}.</li>
+ <li>We do not sell personal data.</li></ul>"""),
+ ("app", "Data in the app", """<p>Everything you enter in {NAME} is saved in a database on your phone: company details, items and stock, parties and ledgers, sale and purchase bills, GSTIN, PAN, licence numbers, staff users, and reports. This stays on that phone.</p>
+ <ul><li><strong>Backups.</strong> A backup is a file you create and then share or save wherever you choose, for example to Google Drive or another app. We do not upload it anywhere and we never see it.</li>
+ <li><strong>Restore.</strong> Restoring reads a backup file you pick on your phone.</li>
+ <li><strong>Staff PINs.</strong> PINs are stored on your phone as a one-way hash. We cannot recover a forgotten PIN for you.</li>
+ <li><strong>Export and printing.</strong> PDF, Excel and CSV files you create stay where you save or share them.</li>
+ <li><strong>Reminders.</strong> Notifications about stock, dues and expiry are created on your phone. They do not use a push service.</li></ul>
+ <p>Because we do not hold your business data, you are responsible for keeping your phone and backups safe. See the <a href="terms.html#your-data">Terms of Use</a>.</p>"""),
+ ("ads", "Ads", """<p>For the first three months after you install {NAME} no ads are shown. After that, the free version shows banner ads served by Google AdMob. To show and measure ads, Google may collect your device's advertising ID, IP address, device and app information, and ad interactions, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. You can reset your advertising ID or opt out of ad personalisation in your phone's Android settings. Ads are not shown while you have an active ad-free subscription.</p>
+ <p>We do not give AdMob any of your business data.</p>"""),
+ ("buying", "Subscription and payments", """<p>The ad-free subscription is bought and billed through Google Play. Google collects and processes your payment details under its own policies. We never see or store your card number, UPI PIN or bank password. The app asks Google Play whether your subscription is active so that it can stop showing ads. We do not keep a record of your purchase on any server of ours.</p>"""),
+ ("permissions", "Permissions the app asks for", """<ul><li><strong>Internet.</strong> Used for ads and for checking your subscription with Google Play. The rest of the app works offline.</li>
+ <li><strong>Notifications.</strong> Used to show reminders on your phone.</li>
+ <li><strong>Files.</strong> Used when you choose a backup to restore or save an export. The app reads only the file you pick.</li></ul>"""),
+ ("website", "This website", """<ul><li><strong>Forms.</strong> When you ask for early access or contact us, we receive the details you enter: name, shop or company, mobile number, email, city, business type, the software you use today, and your message. The form is delivered to us as email through FormSubmit, a form-handling service. We use the details only to reply to you and follow up about {NAME}.</li>
+ <li><strong>Fonts.</strong> Pages load a font from Google Fonts. Google receives your IP address and browser details when it serves the font.</li>
+ <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. GitHub may keep standard server logs such as IP addresses.</li>
+ <li><strong>Cookies and analytics.</strong> The site does not set cookies and does not use analytics or advertising trackers.</li></ul>"""),
+ ("use", "Why we use data, and our legal basis", """<p>We use the personal data we receive, such as website form details and emails you send us, to reply to your enquiries, give support, and improve the product based on what you tell us. We process it because you gave it to us for these purposes, or because the law requires it, in line with the Digital Personal Data Protection Act, 2023 and other Indian law that applies.</p>"""),
+ ("share", "Who we share data with", """<p>We share personal data only with the services that help us run {NAME}: the form service named above and our hosting provider. Ads and subscriptions are handled directly between you and Google, as described above. We may also disclose data if a court or authority lawfully requires it. We do not sell personal data.</p>"""),
+ ("keep", "How long we keep it", """<p>Enquiry details: until your request is handled, and up to 24 months after if you may still become a user. Data on your own phone stays until you delete it or uninstall the app.</p>"""),
+ ("security", "Security", """<p>Your data is stored in the app's private storage on your phone, and you can lock the app with staff PINs. Keep your phone's own screen lock on, and keep backup files in a safe place. No system is perfectly secure, so we cannot promise absolute security, but we work to protect the data we handle.</p>"""),
+ ("rights", "Your rights and choices", """<p>You can ask us to tell you what personal data we hold about you, correct it, or delete it, and you can withdraw consent for things like follow-up emails at any time. Write to <a href="mailto:arun.idevs@gmail.com">arun.idevs@gmail.com</a> from the email address you used. We aim to reply within 30 days. If you are not satisfied with our answer, you may complain to the Data Protection Board of India once it is operational.</p>
+ <p>To delete the data in the app, clear the app's storage or uninstall it. Remember to keep a backup first if you still need your records.</p>"""),
+ ("children", "Children", """<p>{NAME} is business software and is not meant for children. We do not knowingly collect personal data from anyone under 18.</p>"""),
+ ("changes", "Changes to this policy", """<p>If we change this policy, we will update the date at the top. If a change is significant, we will also tell users inside the app.</p>"""),
+ ("grievance", "Grievance contact", """<p>Arun Datt Kaushik, {NAME}<br>Email: <a href="mailto:arun.idevs@gmail.com">arun.idevs@gmail.com</a></p>"""),
+]
+legal("privacy.html", f"Privacy Policy | {NAME}", f"What {NAME} collects, what stays on your phone, and how your rights work.", "Privacy Policy", UPDATED, [(i, t, b.replace("{NAME}", NAME)) for i, t, b in PRIVACY])
+
+TERMS = [
+ ("agree", "Using these terms", """<p>These terms are an agreement between you and Arun Datt Kaushik, who offers {NAME} ("we", "us"). By installing or using the app or this website, you accept them. If you use {NAME} for a company, you confirm you can accept these terms for that company.</p>"""),
+ ("what", "What {NAME} is", """<p>{NAME} is an Android app for stock, billing, GST and accounts. It helps you prepare bills, records and reports. It is a tool: you decide what to enter and what to file.</p>"""),
+ ("licence", "Your licence", """<p>We grant you a non-exclusive, non-transferable right to use the app on your own devices for your own business. You may not copy, resell, rent, reverse-engineer, or remove ad or subscription checks from the app.</p>"""),
+ ("free", "Free version and ads", """<p>{NAME} is free to use. For the first three months after you install it no ads are shown. After that the free version shows ads. An ad-free subscription removes them.</p>"""),
+ ("your-data", "Your data and your responsibility", """<p>Your business data belongs to you and is stored on your phone. We cannot see it, recover it, or restore it. You are responsible for:</p>
+ <ul><li>taking regular backups and keeping them in a safe place;</li><li>keeping your phone, its screen lock, and staff PINs secure;</li><li>the accuracy of what you enter, including GST rates, HSN codes, party details and stock;</li><li>checking bills, reports and returns before you print, share, or file them, and following the tax, drug and other laws that apply to your business.</li></ul>
+ <p>Features that flag schedule drugs, expiry, credit limits or tax mismatches are aids. They do not replace your own compliance duties.</p>"""),
+ ("payments", "Subscription and payments", """<p>The ad-free subscription is sold monthly or yearly through Google Play. The price is shown in rupees in the app and on Google Play before you buy, and may change for future purchases. Taxes, including GST, are added where applicable. Google Play bills you and renews the subscription until you cancel it.</p>"""),
+ ("refunds", "Refunds and cancellation", """<p>You can cancel the subscription at any time from <strong>Subscriptions</strong> in Google Play. After you cancel, ads stay off until the end of the period you already paid for. Because payments are taken and refunded by Google, refunds follow Google Play's refund policy and are requested through Google Play. If you were charged by mistake or something did not work after you paid, write to <a href="mailto:arun.idevs@gmail.com">arun.idevs@gmail.com</a> with your order details and we will help you with it. You can stop using {NAME} at any time.</p>"""),
+ ("support", "Support and updates", """<p>We provide support by email. We may release updates that fix issues or add features, and some updates may be needed to keep ads and subscriptions working.</p>"""),
+ ("ip", "Ownership", """<p>We own {NAME}, its design, and its code. You own your business data. Product names and trademarks of other companies belong to their owners, and we use them only to say what we work with.</p>"""),
+ ("warranty", "No guarantee, and limit of liability", """<p>We work to make {NAME} accurate and reliable, but the app is provided "as is". We do not promise it will be error-free or always available, or that it fits every business's needs. To the extent the law allows, we are not liable for indirect or consequential loss, lost profits, lost data, penalties, or tax or legal consequences that result from using the app. Our total liability for any claim is limited to the fees you paid for the subscription in the 12 months before the claim.</p>
+ <p>Nothing here limits liability that cannot be limited by law.</p>"""),
+ ("ending", "Ending these terms", """<p>You can stop using {NAME} whenever you like. We may suspend access if you break these terms. After you uninstall the app, your data is removed from the phone, so keep a backup if you need it.</p>"""),
+ ("law", "Governing law", """<p>These terms follow the laws of India. Disputes will be handled by the courts that have jurisdiction in India. We would like to hear about a problem first, so please write to us and we will try to resolve it.</p>"""),
+ ("changes", "Changes", """<p>We may update these terms. The date above shows the latest version. Using {NAME} after a change means you accept the updated terms.</p>"""),
+ ("contact", "Contact", """<p>Arun Datt Kaushik, {NAME}<br>Email: <a href="mailto:arun.idevs@gmail.com">arun.idevs@gmail.com</a></p>"""),
+]
+legal("terms.html", f"Terms of Use | {NAME}", f"Terms for using {NAME}: free version and ads, subscription, your data, refunds and support.", "Terms of Use", UPDATED, [(i, t.replace("{NAME}", NAME), b.replace("{NAME}", NAME)) for i, t, b in TERMS])
+
+nf = '''<section class="sec"><div class="wrap" style="display:grid;gap:20px;justify-items:start"><h1>Page not found</h1><p class="lead">That address does not exist. Go back to the home page or see the features.</p><div class="hero-cta"><a class="btn green" href="index.html">Home</a><a class="btn ghost" href="features.html">Features</a></div></div></section>'''
+page("404.html", f"Page not found | {NAME}", "Page not found.", nf)
+
+(ROOT / "assets" / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14213d"/><text x="16" y="21.5" font-family="Arial,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#fff">D</text><circle cx="26" cy="26" r="3" fill="#5fd1a8"/></svg>')
+(ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
+(ROOT / "sitemap.xml").write_text("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" + "".join("  <url><loc>" + SITE + ("" if f == "index.html" else f) + "</loc></url>\n" for f in ["index.html", "features.html", "about.html", "contact.html", "privacy.html", "terms.html"]) + "</urlset>\n")
+(ROOT / ".nojekyll").write_text("")
+print("built")
