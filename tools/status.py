@@ -1,0 +1,135 @@
+import html
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://arunkaushikdev.github.io/digibook-site/"
+UPDATED = "8 Dec 2026, 19:55 IST"
+
+SUMMARY = [
+    ("Platform", "Android", "Play Store internal testing is being prepared"),
+    ("Build", "0.0.1", "Pre-release, early access"),
+    ("Last update", "8 Dec 2026", "19:22 IST"),
+]
+
+FIXED = [
+    ("8 Dec 2026", [
+        ("19:22", "Release", "Play Store build signing is set up, so the first release bundle can be produced."),
+        ("18:06", "Fix", "Android navigation bar is now hidden while the splash screen shows, and returns when the app opens."),
+        ("18:01", "Safety", "Restoring a backup from a much older app version is now refused, so old data can never corrupt a company."),
+        ("17:56", "New", "Item register in the Marg style: bill no, date, particulars, receive, issue and running balance, with a summary and PDF export."),
+        ("17:56", "Fix", "Android navigation bar now matches the app background colour."),
+        ("17:43", "Change", "Debit and credit wording everywhere: opening debit and credit columns, debit and credit balance reports, notifications."),
+        ("17:39", "Change", "Parties and ledgers are now one ledger model, so a party is simply a ledger and nothing is duplicated."),
+        ("17:23", "Fix", "Ledger group is chosen once, inside the create form."),
+        ("17:19", "New", "Tap an item to open its statement."),
+        ("17:05", "New", "Soft green edge glow while swiping."),
+        ("17:02", "New", "Swipe between tabs and swipe right to go back."),
+        ("17:01", "New", "Tap a ledger or party to open its statement."),
+        ("16:59", "Fix", "Sharing of exported files fixed, every ledger now shows in the Ledgers tab, and save errors appear above the button."),
+        ("16:29", "Fix", "Every input shows a helpful placeholder, and the app uses a calm off-white background."),
+        ("15:41", "Release", "First full Digibook mobile build with the complete billing, stock, ledger and report flows."),
+    ]),
+]
+
+PENDING = [
+    ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
+    ("Subscription plans in Play Console", "Pending", "warn", "Plans and prices need to be created before paid access can start."),
+    ("Live ad units", "Pending", "warn", "Test ads are used today. Real ad units are added before public release."),
+    ("Check on more phones", "Pending", "warn", "Navigation bar hiding on splash needs a check on more Android versions and brands."),
+    ("Website contact form", "Pending", "warn", "Early access requests are collected by email while we invite shops one by one."),
+]
+
+ROADMAP = [
+    ("Now", "Get it into testers' hands", [
+        "Internal testing release on the Play Store",
+        "Fix what the first testers find",
+        "Subscription and billing setup",
+    ]),
+    ("Next", "Early access to shops", [
+        "Closed testing with chemists and distributors from the early access list",
+        "Faster entry for repeat bills and common reports",
+        "Public launch on the Play Store",
+    ]),
+    ("Later", "Beyond the phone", [
+        "Digibook for desktop, working on the same data model as the phone app",
+        "More GST filing helpers",
+        "More reports, guided by what shops ask us for",
+    ]),
+]
+
+KIND = {"New": "info", "Fix": "ok", "Change": "info", "Safety": "warn", "Release": "ok"}
+
+
+def fixed_html():
+    out = []
+    for day, items in FIXED:
+        rows = "".join(
+            f'<li><time>{t} IST</time><span class="pill {KIND[k]}">{k}</span><p>{html.escape(x)}</p></li>'
+            for t, k, x in items
+        )
+        out.append(f'<div class="log-day"><h3>{day}<small>{len(items)} updates</small></h3><ul class="log">{rows}</ul></div>')
+    return "".join(out)
+
+
+def pending_html():
+    return "".join(
+        f'<li><div><b>{html.escape(a)}</b><p>{html.escape(d)}</p></div><span class="pill {c}">{s}</span></li>'
+        for a, s, c, d in PENDING
+    )
+
+
+def road_html():
+    return "".join(
+        f'<div class="road"><span class="road-tag">{t}</span><h3>{h}</h3><ul>{"".join(f"<li>{html.escape(i)}</li>" for i in items)}</ul></div>'
+        for t, h, items in ROADMAP
+    )
+
+
+def summary_html():
+    fixed = sum(len(i) for _, i in FIXED)
+    cells = [(a, b, c) for a, b, c in SUMMARY] + [
+        ("Shipped", str(fixed), "Updates listed below"),
+        ("Pending", str(len(PENDING)), "Items on the list"),
+    ]
+    return "".join(f'<div><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in cells)
+
+
+body = f'''<section class="hero" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
+  <h1 style="font-size:clamp(38px,5.5vw,64px)">App updates</h1>
+  <p class="lead">What we fixed, what is still pending and where Digibook is going. Every entry has its date and time.</p>
+  <p class="hero-note">Last updated {UPDATED}</p>
+</div></div></section>
+<section class="sec" style="padding-top:8px"><div class="wrap">
+  <div class="stat-row">{summary_html()}</div>
+</div></section>
+<section class="sec tint" id="fixed"><div class="wrap">
+  <div class="sec-head"><h2>What we fixed and added</h2><p class="lead">Newest first.</p></div>
+  {fixed_html()}
+</div></section>
+<section class="sec" id="pending"><div class="wrap">
+  <div class="sec-head"><h2>Pending</h2><p class="lead">The work still open before a public release.</p></div>
+  <ul class="todo">{pending_html()}</ul>
+</div></section>
+<section class="sec tint" id="roadmap"><div class="wrap">
+  <div class="sec-head"><h2>Roadmap</h2><p class="lead">The order we plan to work in. Dates are announced here once they are firm.</p></div>
+  <div class="roads">{road_html()}</div>
+</div></section>
+<section class="sec cta"><div class="wrap">
+  <div><h2>Want something on this list?</h2><p>Tell us what your shop needs. Requests from early access shops move up the roadmap.</p></div>
+  <a class="btn" href="contact.html" data-demo>Get early access</a>
+</div></section>'''
+
+src = (ROOT / "features.html").read_text()
+main = re.search(r"<main>.*?</main>", src, re.S)
+page = src.replace(main.group(0), "<main>\n" + body + "\n</main>")
+page = page.replace("<title>Features | Digibook</title>", "<title>App updates | Digibook</title>")
+desc_old = re.search(r'<meta name="description" content="[^"]*">', page).group(0)
+desc = "Date and time wise list of what Digibook fixed, what is pending and our roadmap."
+page = page.replace(desc_old, f'<meta name="description" content="{desc}">')
+page = page.replace('content="Features | Digibook"', 'content="App updates | Digibook"')
+page = re.sub(r'content="Billing, GST[^"]*"', f'content="{desc}"', page)
+page = page.replace(SITE + "features.html", SITE + "status.html")
+page = page.replace('<a href="features.html" aria-current="page">Features</a>', '<a href="features.html">Features</a>')
+page = page.replace('<a href="status.html">Updates</a>', '<a href="status.html" aria-current="page">Updates</a>')
+(ROOT / "status.html").write_text(page)

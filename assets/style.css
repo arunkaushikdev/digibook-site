@@ -356,3 +356,29 @@ dialog .field textarea { min-height: 84px; }
 .phone .app-party b { white-space: nowrap; }
 .phone .app-item b { font-size: 1.45cqw; white-space: nowrap; }
 .phone .app-sum div:nth-child(2) span { font-size: 1.3cqw; white-space: nowrap; }
+
+.stat-row { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+.stat-row div { padding: 18px 20px; border-left: 1px solid var(--rule); display: grid; gap: 2px; align-content: start; }
+.stat-row div:first-child { border-left: 0; }
+.stat-row span { font-size: 13px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.stat-row b { font-size: 26px; line-height: 1.2; }
+.stat-row small { font-size: 14px; color: var(--ink-2); }
+.log-day h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+.log-day h3 small { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.log { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.log li { display: grid; grid-template-columns: 96px 76px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.log time { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 15px; }
+.log p { margin: 0; color: var(--ink-2); }
+.log .pill { justify-self: start; }
+.todo { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.todo li { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.todo p { margin: 2px 0 0; color: var(--ink-2); font-size: 15.5px; }
+.roads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.road { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px; display: grid; gap: 12px; align-content: start; }
+.road h3 { margin: 0; }
+.road-tag { justify-self: start; padding: 2px 10px; border-radius: 99px; background: var(--green-soft); color: var(--green-ink); font-size: 13px; font-weight: 700; }
+.road ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.road li { padding-left: 18px; position: relative; color: var(--ink-2); }
+.road li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--green); }
+@media (max-width: 960px) { .stat-row { grid-template-columns: repeat(2, 1fr); } .stat-row div { border-left: 0; border-top: 1px solid var(--rule); } .roads { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .log li { grid-template-columns: 1fr; gap: 6px; } .todo li { flex-direction: column; align-items: flex-start; gap: 8px; } }

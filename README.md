@@ -7,3 +7,5 @@ Static marketing site for the Digibook Android app (Home, Features, About, Conta
 - Form submissions are emailed to `arun.idevs@gmail.com` through FormSubmit.
 - Deployed with GitHub Pages from the `main` branch root at https://arunkaushikdev.github.io/digibook-site/
 - The privacy policy URL for Play Console is https://arunkaushikdev.github.io/digibook-site/privacy.html
+
+- App updates page (`status.html`): edit the lists at the top of `tools/status.py` (fixed, pending, roadmap, last-updated time) and run `python3 tools/status.py`. Do not run `tools/build.py`: it would overwrite the hand-edited `index.html` hero.
