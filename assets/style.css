@@ -252,7 +252,7 @@ dialog .field textarea { min-height: 84px; }
   .credit-bar i { transition: none; width: 33%; }
 }
 
-.laptop-screen { position: relative; aspect-ratio: 16 / 10; border: .9cqw solid #0a0c10; border-top-width: 1cqw; border-radius: 1.8cqw 1.8cqw .3cqw .3cqw; background: #f3f4f6; overflow: hidden; box-shadow: 0 0 0 .3cqw #b9bfc9, 0 2cqw 5cqw rgba(20,33,61,.22); }
+.laptop-screen { position: relative; aspect-ratio: 1.54; border: .9cqw solid #0a0c10; border-top-width: 1cqw; border-radius: 1.8cqw 1.8cqw .3cqw .3cqw; background: #f3f4f6; overflow: hidden; box-shadow: 0 0 0 .3cqw #b9bfc9, 0 2cqw 5cqw rgba(20,33,61,.22); }
 .laptop-screen::after { content: ""; position: absolute; top: 0; left: 50%; width: 9cqw; height: 1.5cqw; margin-left: -4.5cqw; background: #0a0c10; border-radius: 0 0 1cqw 1cqw; z-index: 3; }
 .laptop-base { position: relative; height: 2.1cqw; margin: 0 -1.4cqw; background: linear-gradient(#e6e8ec 0, #d3d7de 55%, #b7bcc6 100%); border-radius: 0 0 2.2cqw 2.2cqw / 0 0 1.8cqw 1.8cqw; box-shadow: 0 .9cqw 1.6cqw -.5cqw rgba(20,33,61,.3); }
 .laptop-base::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: .3cqw; background: #2b2f36; opacity: .55; }
@@ -288,7 +288,7 @@ dialog .field textarea { min-height: 84px; }
   .js .app-item, .js .app-sum { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
 
-.devices { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1.8; margin-inline: auto; }
+.devices { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1.72; margin-inline: auto; }
 .laptop { position: absolute; right: -4%; bottom: 0; width: 76%; }
 .laptop-ui { position: absolute; inset: 0; transition: filter .6s ease, transform .6s ease; }
 .laptop-screen.is-soon .laptop-ui { filter: blur(1cqw); transform: scale(1.03); }
@@ -336,12 +336,12 @@ dialog .field textarea { min-height: 84px; }
 @keyframes rattle { 0% { transform: rotate(0deg); } 3% { transform: rotate(2.2deg); } 6% { transform: rotate(-1.4deg); } 9% { transform: rotate(2deg); } 12% { transform: rotate(-1deg); } 15% { transform: rotate(1.4deg); } 18%, 94% { transform: rotate(0deg); } 97% { transform: rotate(2.2deg); } 100% { transform: rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) { .dev-float { animation: none; } }
 
-.phone-pose { position: absolute; left: 0.65%; bottom: 1.3%; width: 21.4%; aspect-ratio: 9 / 19.5; z-index: 2; transform: rotate(6deg); transform-origin: 100% 100%; }
+.phone-pose { position: absolute; left: 1%; bottom: 0%; width: 22.9%; aspect-ratio: 9 / 19.5; z-index: 2; transform: rotate(3.5deg); transform-origin: 100% 100%; }
 .phone { position: relative; width: 100%; height: 100%; padding: .4cqw; border-radius: 3.6cqw; background: linear-gradient(150deg, #5a5d63, #1b1d21 38%, #4b4e54 62%, #17181b); box-shadow: 1cqw 1.8cqw 3.6cqw rgba(20,33,61,.38), inset 0 0 0 .12cqw rgba(255,255,255,.28); animation: rattle 5s ease-in-out infinite; transform-origin: 50% 50%; }
 .phone::before { content: ""; position: absolute; left: -.38cqw; top: 13cqw; width: .38cqw; height: 4.2cqw; border-radius: .3cqw 0 0 .3cqw; background: #34363b; box-shadow: 0 5.4cqw 0 #34363b, 0 -4.6cqw 0 -.0cqw #34363b; }
 .phone::after { content: ""; position: absolute; right: -.38cqw; top: 16cqw; width: .38cqw; height: 6.6cqw; border-radius: 0 .3cqw .3cqw 0; background: #34363b; }
 .phone-screen { position: relative; height: 100%; padding: .55cqw; border-radius: 3.2cqw; background: #000; }
-.phone-screen > .app-ui { position: relative; width: 157%; height: 157%; transform: scale(.637); transform-origin: 0 0; border-radius: 4.2cqw; overflow: hidden; }
+.phone-screen > .app-ui { position: relative; width: 145%; height: 145%; transform: scale(.688); transform-origin: 0 0; border-radius: 4.2cqw; overflow: hidden; }
 .phone-screen::before { content: ""; position: absolute; top: 1.5cqw; left: 50%; width: 6.4cqw; height: 1.85cqw; margin-left: -3.2cqw; border-radius: 99px; background: #000; z-index: 4; }
 .phone-screen::after { content: ""; position: absolute; bottom: 1cqw; left: 50%; width: 7.6cqw; height: .42cqw; margin-left: -3.8cqw; border-radius: 99px; background: rgba(16,24,40,.85); z-index: 4; }
 .phone .app-status { padding-top: 3.6cqw; }
