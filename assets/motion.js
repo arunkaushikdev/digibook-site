@@ -24,71 +24,40 @@
   }
 
   var bills = [
-    { tab: "Pharmacy", shop: "Sharma Medical Store", no: "SALE-00418", tag: "Local sale · GST 12%", rate: 12, kind: "local", col: "Batch / Exp",
-      rows: [["Paracetamol 500mg", "HSN 3004", "B2291 · 08/27", 10, 312], ["Azithromycin 250mg", "HSN 3004 · Sch H", "AZ118 · <span class='exp-soon'>02/27</span>", 6, 468], ["ORS Powder", "HSN 3004", "OR771 · 11/27", 12, 216], ["Cetirizine 10mg", "HSN 3004", "CT405 · 05/28", 20, 180]] },
-    { tab: "Retail", shop: "Verma General Store", no: "SALE-02107", tag: "Local sale · GST 5%", rate: 5, kind: "local", col: "Pack",
-      rows: [["Basmati Rice", "HSN 1006", "5 kg", 2, 640], ["Sunflower Oil", "HSN 1512", "1 L", 6, 930], ["Tea Leaf", "HSN 0902", "500 g", 3, 540], ["Sugar", "HSN 1701", "1 kg", 10, 440]] },
-    { tab: "Distributor", shop: "Mehta Electricals, Kanpur", no: "SALE-00093", tag: "Central sale · IGST 18%", rate: 18, kind: "central", col: "Pack",
-      rows: [["LED Bulb 9W", "HSN 8539", "Box of 10", 120, 9600], ["Extension Board 4-way", "HSN 8536", "Each", 40, 7200], ["Switch 6A", "HSN 8536", "Box of 20", 200, 5000], ["MCB 16A", "HSN 8536", "Box of 6", 30, 4800]] }
+    { shop: "Sharma Medical Store", no: "SALE-00418", tag: "GST 12%", rate: 12, kind: "local", rows: [["Paracetamol 500mg", "10 x 31.20", 312], ["Azithromycin 250mg", "6 x 78.00", 468], ["ORS Powder", "12 x 18.00", 216], ["Cetirizine 10mg", "20 x 9.00", 180]] },
+    { shop: "Verma General Store", no: "SALE-02107", tag: "GST 5%", rate: 5, kind: "local", rows: [["Basmati Rice 5 kg", "2 x 320.00", 640], ["Sunflower Oil 1 L", "6 x 155.00", 930], ["Tea Leaf 500 g", "3 x 180.00", 540], ["Sugar 1 kg", "10 x 44.00", 440]] },
+    { shop: "Mehta Electricals", no: "SALE-00093", tag: "IGST 18%", rate: 18, kind: "central", rows: [["LED Bulb 9W", "120 x 80.00", 9600], ["Extension Board", "40 x 180.00", 7200], ["Switch 6A", "200 x 25.00", 5000], ["MCB 16A", "30 x 160.00", 4800]] }
   ];
-  var bill = $(".bill"), wrap = $(".bill-wrap"), tabs = $$(".bill-tabs button"), cur = 0, timer = null, auto = true;
+  var app = $(".app-ui[data-live]"), cur = 0, timer = null, savedTimer = null;
 
-  function fill(el, i) {
-    var b = bills[i];
-    var taxable = b.rows.reduce(function (a, r) { return a + r[4]; }, 0);
+  function renderApp(i) {
+    var b = bills[i]; cur = i;
+    var taxable = b.rows.reduce(function (a, r) { return a + r[2]; }, 0);
     var tax = taxable * b.rate / 100, total = Math.round(taxable + tax);
-    $(".bill-top strong", el).textContent = b.shop;
-    $(".bill-top > div > span", el).textContent = "Tax Invoice " + b.no + " \u00b7 11 Nov 2026";
-    $(".bill-tag", el).textContent = b.tag;
-    $("thead th:nth-child(2)", el).textContent = b.col;
-    $("tbody", el).innerHTML = b.rows.map(function (r, k) {
-      return "<tr style='--i:" + k + "'><td>" + r[0] + "<span class='sub'>" + r[1] + "</span></td><td>" + r[2] + "</td><td class='r num'>" + r[3] + "</td><td class='r num'>\u20b9" + inr(r[4]) + "</td></tr>";
+    $("[data-shop]", app).textContent = b.shop;
+    $("[data-no]", app).textContent = b.no;
+    $("[data-tag]", app).textContent = b.tag;
+    $("[data-items]", app).innerHTML = b.rows.map(function (r, k) {
+      return "<div class='app-item' style='--i:" + k + "'><div><b>" + r[0] + "</b><span>" + r[1] + "</span></div><span class='amt'>\u20b9" + inr(r[2]) + "</span></div>";
     }).join("");
     var taxLabel = b.kind === "central" ? "IGST " + b.rate + "%" : "SGST " + b.rate / 2 + "% + CGST " + b.rate / 2 + "%";
-    $(".bill-foot", el).innerHTML =
-      "<div style='--j:0'><span>Taxable value</span><span class='num'>\u20b9" + inr(taxable) + "</span></div>" +
-      "<div style='--j:1'><span>" + taxLabel + "</span><span class='num'>\u20b9" + inr(tax) + "</span></div>" +
-      "<div class='total' style='--j:2'><span>Invoice total</span><span class='num' data-total='" + total + "'>\u20b9" + inr(total) + "</span></div>";
-    return total;
+    $("[data-sum]", app).innerHTML = "<div><span>Taxable value</span><span>\u20b9" + inr(taxable) + "</span></div><div><span>" + taxLabel + "</span><span>\u20b9" + inr(tax) + "</span></div><div class='tot'><span>Total</span><span data-total>\u20b9" + inr(total) + "</span></div>";
+    app.classList.remove("run", "saved"); void app.offsetWidth; app.classList.add("run");
+    clearTimeout(savedTimer);
+    if (reduce) { app.classList.add("saved"); return; }
+    var tot = $("[data-total]", app);
+    tot.textContent = "\u20b90.00";
+    setTimeout(function () { countTo(tot, total, 800, function (v) { return "\u20b9" + inr(v); }); }, 1900);
+    savedTimer = setTimeout(function () { app.classList.add("saved"); }, 3300);
   }
-  function equalize() {
-    if (!bill) return;
-    var clone = bill.cloneNode(true);
-    clone.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;transform:none;min-height:0;width:" + bill.offsetWidth + "px";
-    document.body.appendChild(clone);
-    var max = 0;
-    bills.forEach(function (_, i) { fill(clone, i); max = Math.max(max, clone.offsetHeight); });
-    document.body.removeChild(clone);
-    bill.style.minHeight = max + "px";
-  }
-  function renderBill(i, animate) {
-    var b = bills[i]; cur = i;
-    var total = fill(bill, i);
-    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i); t.classList.toggle("on", k === i); });
-    bill.style.setProperty("--n", b.rows.length);
-    bill.classList.remove("run"); void bill.offsetWidth; bill.classList.add("run");
-    var tot = $("[data-total]", bill);
-    if (animate && !reduce) { tot.textContent = "₹0.00"; setTimeout(function () { countTo(tot, total, 900, function (v) { return "₹" + inr(v); }); }, 700 + b.rows.length * 380); }
-    var st = $(".stamp", bill); if (st) { st.style.animationDelay = (0.7 + b.rows.length * 0.42 + 1.1) + "s"; }
-  }
-  function next() { renderBill((cur + 1) % bills.length, true); }
-  function play() { stop(); if (auto && !reduce) timer = setInterval(next, 7200); }
+  function next() { renderApp((cur + 1) % bills.length); }
+  function play() { stop(); if (!reduce) timer = setInterval(next, 6500); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
 
-  if (bill && wrap) {
-    equalize(); renderBill(0, true);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { equalize(); });
-    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(equalize, 150); });
-    tabs.forEach(function (t, k) { t.addEventListener("click", function () { auto = false; stop(); renderBill(k, true); }); });
+  if (app) {
+    renderApp(0);
     play();
     document.addEventListener("visibilitychange", function () { document.hidden ? stop() : play(); });
-    if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      wrap.addEventListener("pointermove", function (e) {
-        var r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        bill.style.transform = "perspective(1100px) rotateY(" + (x * 5) + "deg) rotateX(" + (-y * 4) + "deg)";
-      });
-      wrap.addEventListener("pointerleave", function () { bill.style.transform = ""; });
-    }
   }
 
   if (reduce) return;
