@@ -348,9 +348,10 @@ dialog .field textarea { min-height: 84px; }
 
 .phone .app-item:nth-child(n+4) { display: none; }
 .phone .app-sum div:first-child { display: none; }
-@media (min-width: 961px) { .devices { width: 104%; margin-left: -8%; } }
-@media (min-width: 1280px) { .devices { width: 110%; margin-left: -10%; } }
-@media (min-width: 1600px) { .devices { width: 118%; margin-left: -6%; } }
+@media (min-width: 961px) { .devices { width: 96%; margin-left: 0; } }
+@media (min-width: 1280px) { .devices { width: 100%; margin-left: 3%; } }
+@media (min-width: 1440px) { .devices { width: 106%; margin-left: 3%; } }
+@media (min-width: 1600px) { .devices { width: 108%; margin-left: 8%; } }
 .phone .app-tag { display: none; }
 .phone .app-party b { white-space: nowrap; }
 .phone .app-item b { font-size: 1.45cqw; white-space: nowrap; }
