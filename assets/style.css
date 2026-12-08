@@ -341,7 +341,15 @@ dialog .field textarea { min-height: 84px; }
 .phone::before { content: ""; position: absolute; left: -.38cqw; top: 13cqw; width: .38cqw; height: 4.2cqw; border-radius: .3cqw 0 0 .3cqw; background: #34363b; box-shadow: 0 5.4cqw 0 #34363b, 0 -4.6cqw 0 -.0cqw #34363b; }
 .phone::after { content: ""; position: absolute; right: -.38cqw; top: 16cqw; width: .38cqw; height: 6.6cqw; border-radius: 0 .3cqw .3cqw 0; background: #34363b; }
 .phone-screen { position: relative; height: 100%; padding: .55cqw; border-radius: 3.2cqw; background: #000; }
-.phone-screen > .app-ui { position: relative; width: 145%; height: 145%; transform: scale(.688); transform-origin: 0 0; border-radius: 4.2cqw; overflow: hidden; }
+.phone-screen > .app-ui { position: relative; width: 135%; height: 135%; transform: scale(.74); transform-origin: 0 0; border-radius: 4.2cqw; overflow: hidden; }
 .phone-screen::before { content: ""; position: absolute; top: 1.5cqw; left: 50%; width: 6.4cqw; height: 1.85cqw; margin-left: -3.2cqw; border-radius: 99px; background: #000; z-index: 4; }
 .phone-screen::after { content: ""; position: absolute; bottom: 1cqw; left: 50%; width: 7.6cqw; height: .42cqw; margin-left: -3.8cqw; border-radius: 99px; background: rgba(16,24,40,.85); z-index: 4; }
 .phone .app-status { padding-top: 3.6cqw; }
+
+.phone .app-item:nth-child(n+4) { display: none; }
+.phone .app-sum div:first-child { display: none; }
+@media (min-width: 961px) { .devices { width: 110%; margin-left: -10%; } }
+.phone .app-tag { display: none; }
+.phone .app-party b { white-space: nowrap; }
+.phone .app-item b { font-size: 1.45cqw; white-space: nowrap; }
+.phone .app-sum div:nth-child(2) span { font-size: 1.3cqw; white-space: nowrap; }
