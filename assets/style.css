@@ -59,7 +59,7 @@ p { margin: 0; }
 .sec-head { max-width: 760px; margin-bottom: 48px; display: grid; gap: 16px; }
 
 .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); }
-.hero .wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero-copy { display: grid; gap: 28px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-note { font-size: 14px; color: var(--ink-2); }
@@ -257,8 +257,6 @@ dialog .field textarea { min-height: 84px; }
 .laptop-base { position: relative; height: 2.1cqw; margin: 0 -1.4cqw; background: linear-gradient(#e6e8ec 0, #d3d7de 55%, #b7bcc6 100%); border-radius: 0 0 2.2cqw 2.2cqw / 0 0 1.8cqw 1.8cqw; box-shadow: 0 .9cqw 1.6cqw -.5cqw rgba(20,33,61,.3); }
 .laptop-base::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: .3cqw; background: #2b2f36; opacity: .55; }
 .laptop-base::after { content: ""; position: absolute; top: 0; left: 50%; width: 13cqw; height: .9cqw; margin-left: -6.5cqw; background: linear-gradient(#aeb4bf, #d8dce3); border-radius: 0 0 1.2cqw 1.2cqw; }
-.phone::before { content: ""; position: absolute; top: .9cqw; left: 50%; width: 7cqw; height: 1.5cqw; margin-left: -3.5cqw; border-radius: 99px; background: #0b1226; z-index: 3; }
-.phone-screen { height: 100%; border-radius: 4cqw; overflow: hidden; background: #f3f4f6; }
 
 .app-ui { --a-bg: #f3f4f6; --a-card: #fff; --a-ink: #101828; --a-mute: #5c6676; --a-pri: #2347c5; --a-soft: #e8edfb; --a-pos: #0a7a4f; --a-line: #eef0f3; font-size: 1.7cqw; line-height: 1.3; color: var(--a-ink); background: var(--a-bg); height: 100%; display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app-status { display: flex; justify-content: space-between; padding: 1.8cqw 3cqw .2cqw; font-size: 1.3cqw; font-weight: 600; }
@@ -298,8 +296,6 @@ dialog .field textarea { min-height: 84px; }
 .laptop-screen.is-soon .soon { opacity: 1; }
 .soon span { background: var(--ink); color: #fff; font-weight: 700; font-size: 3.2cqw; letter-spacing: .02em; padding: 1.3cqw 3.4cqw; border-radius: 99px; box-shadow: 0 1cqw 3cqw rgba(20,33,61,.3); transform: translateY(1.2cqw) scale(.92); transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
 .laptop-screen.is-soon .soon span { transform: none; }
-.phone { position: absolute; left: 1%; bottom: 0; width: 21.5%; aspect-ratio: 9 / 19; border: .9cqw solid var(--ink); border-radius: 3.4cqw; background: var(--ink); box-shadow: 1cqw 1.6cqw 3.4cqw rgba(20,33,61,.34); z-index: 2; transform: rotate(8deg); transform-origin: 100% 100%; }
-.phone .app-ui { width: 155%; height: 155%; transform: scale(.644); transform-origin: 0 0; }
 .lap-app { flex-direction: row; font-size: 1.55cqw; }
 .lap-side { width: 15%; flex: none; background: var(--a-pri); padding: 2.6cqw 1.3cqw; display: grid; gap: 1.5cqw; align-content: start; }
 .lap-side i { display: block; height: 1.2cqw; border-radius: 99px; background: rgba(255,255,255,.5); }
@@ -326,18 +322,21 @@ dialog .field textarea { min-height: 84px; }
 @keyframes hl { to { transform: none; } }
 @keyframes wordup { to { transform: none; filter: blur(0); } }
 @keyframes shine { 0%, 62% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
-@media (max-width: 960px) { .laptop { position: absolute; right: -4%; bottom: 0; width: 76%; }
 @media (prefers-reduced-motion: reduce) {
-  .js .split-h .w > span { position: relative; z-index: 1; transform: translateY(115%) rotate(4deg); filter: blur(6px); background: linear-gradient(100deg, var(--ink) 42%, #2f9c80 50%, var(--ink) 58%) 130% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation-name: wordup, shine; animation-duration: 1.1s, 7s; animation-timing-function: cubic-bezier(.2,.8,.2,1), ease-in-out; animation-fill-mode: forwards, none; animation-iteration-count: 1, infinite; animation-delay: calc(var(--k) * 140ms + 300ms), calc(var(--k) * 120ms + 2.8s); }
-.split-h .gst { position: relative; }
-.split-h .gst::before { content: ""; position: absolute; left: .04em; right: .04em; bottom: .2em; height: .3em; background: var(--green-soft); transform: scaleX(0); transform-origin: left; z-index: 0; }
-.js .split-h .gst::before { animation: hl .9s ease-out 1.7s forwards; }
-@keyframes hl { to { transform: none; } }
-    .js .app-ui.run .app-save::after { animation: none; }
+  .js .split-h .w > span { transform: none !important; animation: none !important; filter: none !important; -webkit-text-fill-color: currentColor; background: none; }
+  .split-h .gst::before { transform: none !important; animation: none !important; }
+  .js .app-ui.run .app-save::after { animation: none; }
 }
-
-@media (prefers-reduced-motion: reduce) { .hero { overflow-x: clip; }
+.hero { overflow-x: clip; }
 
 .dev-float { position: absolute; inset: 0; animation: swing 5s ease-in-out infinite alternate; }
 @keyframes swing { from { transform: translateY(-1.3cqw); } to { transform: translateY(1.3cqw); } }
 @media (prefers-reduced-motion: reduce) { .dev-float { animation: none; } }
+
+.phone { position: absolute; left: 1.4%; bottom: -1.2%; width: 22.4%; aspect-ratio: 9 / 19.5; padding: .4cqw; border-radius: 3.6cqw; background: linear-gradient(150deg, #5a5d63, #1b1d21 38%, #4b4e54 62%, #17181b); box-shadow: 1cqw 1.8cqw 3.6cqw rgba(20,33,61,.38), inset 0 0 0 .12cqw rgba(255,255,255,.28); z-index: 2; transform: rotate(6deg); transform-origin: 100% 100%; }
+.phone::before { content: ""; position: absolute; left: -.38cqw; top: 13cqw; width: .38cqw; height: 4.2cqw; border-radius: .3cqw 0 0 .3cqw; background: #34363b; box-shadow: 0 5.4cqw 0 #34363b, 0 -4.6cqw 0 -.0cqw #34363b; }
+.phone::after { content: ""; position: absolute; right: -.38cqw; top: 16cqw; width: .38cqw; height: 6.6cqw; border-radius: 0 .3cqw .3cqw 0; background: #34363b; }
+.phone-screen { position: relative; height: 100%; padding: .55cqw; border-radius: 3.2cqw; background: #000; }
+.phone-screen > .app-ui { position: relative; width: 149%; height: 149%; transform: scale(.67); transform-origin: 0 0; border-radius: 4.2cqw; overflow: hidden; }
+.phone-screen::before { content: ""; position: absolute; top: 1.5cqw; left: 50%; width: 6.4cqw; height: 1.85cqw; margin-left: -3.2cqw; border-radius: 99px; background: #000; z-index: 4; }
+.phone-screen::after { content: ""; position: absolute; bottom: 1cqw; left: 50%; width: 7.6cqw; height: .42cqw; margin-left: -3.8cqw; border-radius: 99px; background: rgba(16,24,40,.85); z-index: 4; }
