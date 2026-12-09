@@ -4,15 +4,30 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
-UPDATED = "8 Dec 2026, 19:55 IST"
+UPDATED = "9 Dec 2026, 11:10 IST"
 
 SUMMARY = [
     ("Platform", "Android", "Play Store internal testing is being prepared"),
     ("Build", "0.0.1", "Pre-release, early access"),
-    ("Last update", "8 Dec 2026", "19:22 IST"),
+    ("Last update", "9 Dec 2026", "11:04 IST"),
 ]
 
 FIXED = [
+    ("9 Dec 2026", [
+        ("11:04", "New", "Calendar date picker on every date field, with Today and Clear. A wrong date such as 31-02-2026 now shows a message instead of being dropped."),
+        ("11:01", "Fix", "Number fields no longer show a stuck 0. The zero is hidden and clears the moment you tap the field."),
+        ("11:00", "New", "A clear button appears inside whichever field you tap, across the whole app."),
+        ("10:56", "New", "Discount can be entered as a percentage or as an amount in a bill line, and the two stay in step."),
+        ("10:54", "New", "Print or export a ledger statement as PDF, Excel or CSV for the period you pick."),
+        ("10:54", "Fix", "The This month and This year filters on a ledger now really filter the entries."),
+        ("10:53", "New", "Batch wise MRP and sale rate are entered at purchase, and the batch sale rate fills in when you pick that batch in a sale."),
+        ("10:48", "New", "Tap any entry in a ledger to open its bill or voucher, and edit, print or delete it from there."),
+        ("10:43", "New", "A near expiry or expired batch now shows a warning when you enter it in a purchase."),
+        ("10:40", "Safety", "Added a check that editing one ledger never hides another."),
+        ("10:37", "New", "Press and hold a company to edit its business details."),
+        ("10:31", "New", "App update check on launch and from More, with a progress card while the update downloads."),
+        ("10:24", "Change", "New app icon: a white D with a green dot on navy."),
+    ]),
     ("8 Dec 2026", [
         ("19:22", "Release", "Play Store build signing is set up, so the first release bundle can be produced."),
         ("18:06", "Fix", "Android navigation bar is now hidden while the splash screen shows, and returns when the app opens."),
@@ -36,7 +51,7 @@ PENDING = [
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
     ("Subscription plans in Play Console", "Pending", "warn", "Plans and prices need to be created before paid access can start."),
     ("Live ad units", "Pending", "warn", "Test ads are used today. Real ad units are added before public release."),
-    ("Check on more phones", "Pending", "warn", "Navigation bar hiding on splash needs a check on more Android versions and brands."),
+    ("Check on more phones", "Pending", "warn", "Navigation bar hiding, the new calendar and the in-app update card need a check on more Android versions and brands."),
     ("Website contact form", "Pending", "warn", "Early access requests are collected by email while we invite shops one by one."),
 ]
 
