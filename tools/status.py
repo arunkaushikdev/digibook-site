@@ -112,7 +112,15 @@ def summary_html():
         ("Shipped", str(fixed), "Updates listed below"),
         ("Pending", str(len(PENDING)), "Items on the list"),
     ]
-    return "".join(f'<div><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in cells)
+    chips = (
+        '<div class="pstores">'
+        '<span class="pstore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg>Play Store</span>'
+        '<span class="pstore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>Microsoft Store</span>'
+        '</div>'
+    )
+    first = f'<div class="stat-pstores"><span>Platform</span>{chips}<small>On your phone and at your counter.</small></div>'
+    rest = "".join(f'<div><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in cells[1:])
+    return first + rest
 
 
 body = f'''<section class="hero" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
