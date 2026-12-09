@@ -4,16 +4,20 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
-UPDATED = "9 Dec 2026, 11:10 IST"
+UPDATED = "9 Dec 2026, 17:00 IST"
 
 SUMMARY = [
-    ("Platform", "Android", "Play Store internal testing is being prepared"),
+    ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
     ("Build", "1.0.2", "Pre-release, early access"),
-    ("Last update", "9 Dec 2026", "11:04 IST"),
+    ("Last update", "9 Dec 2026", "17:00 IST"),
 ]
 
 FIXED = [
     ("9 Dec 2026", [
+        ("17:00", "Release", "Digibook for Windows is available on the Microsoft Store, with a 3 month free trial."),
+        ("17:00", "New", "The Windows app shows no ads, works offline and keeps your data on your PC."),
+        ("17:00", "New", "Use up to 3 PCs on one shop network: a Main PC holds the data and other PCs connect to it with a pairing code."),
+        ("17:00", "Change", "Privacy policy and terms now cover the Windows app, the trial, the plans and read-only mode."),
         ("11:04", "New", "Calendar date picker on every date field, with Today and Clear. A wrong date such as 31-02-2026 now shows a message instead of being dropped."),
         ("11:01", "Fix", "Number fields no longer show a stuck 0. The zero is hidden and clears the moment you tap the field."),
         ("11:00", "New", "A clear button appears inside whichever field you tap, across the whole app."),
@@ -48,6 +52,7 @@ FIXED = [
 ]
 
 PENDING = [
+    ("Windows subscription plans", "Pending", "warn", "Single and Multi PC plans are being set up in the Microsoft Store. The 3 month free trial is already running."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
     ("Subscription plans in Play Console", "Pending", "warn", "Plans and prices need to be created before paid access can start."),
     ("Live ad units", "Pending", "warn", "Test ads are used today. Real ad units are added before public release."),
@@ -67,7 +72,7 @@ ROADMAP = [
         "Public launch on the Play Store",
     ]),
     ("Later", "Beyond the phone", [
-        "Digibook for desktop, working on the same data model as the phone app",
+        "Mobile add-on, so the Android app can work with the Windows app over shop Wi-Fi",
         "More GST filing helpers",
         "More reports, guided by what shops ask us for",
     ]),
