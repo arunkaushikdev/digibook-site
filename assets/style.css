@@ -383,3 +383,43 @@ dialog .field textarea { min-height: 84px; }
 .road li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--green); }
 @media (max-width: 960px) { .stat-row { grid-template-columns: repeat(2, 1fr); } .stat-row div { border-left: 0; border-top: 1px solid var(--rule); } .roads { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .log li { grid-template-columns: 1fr; gap: 6px; } .todo li { flex-direction: column; align-items: flex-start; gap: 8px; } }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-wrap: break-word; -webkit-tap-highlight-color: rgba(27,107,87,.15); }
+input, select, textarea { font-size: 16px; }
+@media (max-width: 720px) {
+  body { font-size: 16.5px; background-image: none; }
+  .wrap { width: calc(100% - 32px); }
+  .sec { padding: 48px 0; }
+  .sec-head { margin-bottom: 28px; gap: 12px; }
+  .hero { padding: 32px 0 40px; }
+  .hero-copy { gap: 20px; }
+  h1 { font-size: clamp(32px, 9.5vw, 42px); }
+  h2 { font-size: clamp(26px, 7.5vw, 34px); }
+  .stat-row b { font-size: 22px; }
+  .stat-row div { padding: 14px 16px; }
+  .stat-row div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .log li { grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 6px; padding: 14px 0; }
+  .log li p { grid-column: 1 / -1; }
+  .log-day + .log-day { margin-top: 40px; }
+  .legal-head { margin-bottom: 20px; }
+  .legal-toc b { margin-bottom: 8px; }
+  .legal-toc ol { display: flex; gap: 8px; overflow-x: auto; border-left: 0; padding: 0 16px 8px; margin: 0 -16px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .legal-toc ol::-webkit-scrollbar { display: none; }
+  .legal-toc li { flex: none; scroll-snap-align: start; }
+  .legal-toc a { margin: 0; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 99px; background: var(--card); white-space: nowrap; }
+  .legal-body section { scroll-margin-top: 80px; }
+  .legal-body section + section { margin-top: 28px; }
+  .legal-body h2 { font-size: 24px; margin-bottom: 10px; }
+  .legal-body p, .legal-body li { font-size: 16px; line-height: 1.65; }
+  .legal-body ul { padding-left: 18px; }
+  .proof div { padding: 16px 14px; }
+  .proof b { font-size: 18px; }
+  .site-foot { padding-top: 36px; }
+  dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+}
+@media (max-width: 380px) {
+  .btn { padding: 12px 16px; font-size: 15.5px; }
+  .stat-row { grid-template-columns: 1fr; }
+  .brand { font-size: 17px; }
+}
+@media (max-width: 960px) { .legal-grid { grid-template-columns: minmax(0, 1fr); } .legal-grid > * { min-width: 0; } }
