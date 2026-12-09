@@ -8,7 +8,7 @@ UPDATED = "9 Dec 2026, 11:10 IST"
 
 SUMMARY = [
     ("Platform", "Android", "Play Store internal testing is being prepared"),
-    ("Build", "0.0.2", "Pre-release, early access"),
+    ("Build", "1.0.1", "Pre-release, early access"),
     ("Last update", "9 Dec 2026", "11:04 IST"),
 ]
 
