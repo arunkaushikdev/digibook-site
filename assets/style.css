@@ -431,3 +431,8 @@ input, select, textarea { font-size: 16px; }
 @media (min-width: 961px) { .stat-row { grid-template-columns: 1.5fr repeat(4, 1fr); } }
 .stat-row .pstores { display: flex; padding: 0; border: 0; margin: 6px 0 4px; }
 .stat-row .pstore { font-size: 14px; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
+.stat-row .pstore { align-items: center; padding: 7px 14px 7px 10px; text-decoration: none; }
+.stat-row a.pstore:hover { border-color: var(--green); background: var(--green-soft); }
+.stat-row .pstore svg { width: 22px; height: 22px; }
+.stat-row .pstore-t { display: grid; line-height: 1.2; font-size: 15px; font-weight: 650; text-transform: none; letter-spacing: 0; }
+.stat-row .pstore-t small { font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; text-transform: none; }

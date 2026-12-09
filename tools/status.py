@@ -4,6 +4,8 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
+PLAY_URL = ""
+MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
 UPDATED = "9 Dec 2026, 17:00 IST"
 
 SUMMARY = [
@@ -112,13 +114,15 @@ def summary_html():
         ("Shipped", str(fixed), "Updates listed below"),
         ("Pending", str(len(PENDING)), "Items on the list"),
     ]
-    chips = (
-        '<div class="pstores">'
-        '<span class="pstore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg>Play Store</span>'
-        '<span class="pstore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>Microsoft Store</span>'
-        '</div>'
-    )
-    first = f'<div class="stat-pstores"><span>Platform</span>{chips}<small>On your phone and at your counter.</small></div>'
+    def chip(url, icon, small, big):
+        inner = f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg><span class="pstore-t"><small>{small}</small>{big}</span>'
+        if url:
+            return f'<a class="pstore" href="{url}" rel="noopener">{inner}</a>'
+        return f'<span class="pstore">{inner}</span>'
+    phone = '<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.5 18.5h3"/>'
+    pc = '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'
+    chips = '<div class="pstores">' + chip(PLAY_URL, phone, "Android phones", "Google Play") + chip(MS_URL, pc, "Windows PCs", "Microsoft Store") + '</div>'
+    first = f'<div class="stat-pstores"><span>Platform</span>{chips}<small>Android on your phone, Windows at your counter.</small></div>'
     rest = "".join(f'<div><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in cells[1:])
     return first + rest
 
