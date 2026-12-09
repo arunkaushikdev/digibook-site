@@ -115,14 +115,15 @@ def summary_html():
         ("Pending", str(len(PENDING)), "Items on the list"),
     ]
     def chip(url, icon, small, big):
-        inner = f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg><span class="pstore-t"><small>{small}</small>{big}</span>'
+        go = '<span class="pstore-go" aria-hidden="true">&rarr;</span>' if url else ''
+        inner = f'<span class="pstore-i"><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></span><span class="pstore-t"><small>{small}</small>{big}</span>{go}'
         if url:
             return f'<a class="pstore" href="{url}" rel="noopener">{inner}</a>'
         return f'<span class="pstore">{inner}</span>'
     phone = '<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.5 18.5h3"/>'
     pc = '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'
     chips = '<div class="pstores">' + chip(PLAY_URL, phone, "Android phones", "Google Play") + chip(MS_URL, pc, "Windows PCs", "Microsoft Store") + '</div>'
-    first = f'<div class="stat-pstores"><span>Platform</span>{chips}<small>Android on your phone, Windows at your counter.</small></div>'
+    first = f'<div class="stat-pstores"><div class="stat-pstores-t"><span>Platform</span><small>Android on your phone, Windows at your counter.</small></div>{chips}</div>'
     rest = "".join(f'<div><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in cells[1:])
     return first + rest
 

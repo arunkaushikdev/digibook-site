@@ -397,7 +397,6 @@ input, select, textarea { font-size: 16px; }
   h2 { font-size: clamp(26px, 7.5vw, 34px); }
   .stat-row b { font-size: 22px; }
   .stat-row div { padding: 14px 16px; }
-  .stat-row div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .log li { grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 6px; padding: 14px 0; }
   .log li p { grid-column: 1 / -1; }
   .log-day + .log-day { margin-top: 40px; }
@@ -419,20 +418,34 @@ input, select, textarea { font-size: 16px; }
 }
 @media (max-width: 380px) {
   .btn { padding: 12px 16px; font-size: 15.5px; }
-  .stat-row { grid-template-columns: 1fr; }
   .brand { font-size: 17px; }
 }
 @media (max-width: 960px) { .legal-grid { grid-template-columns: minmax(0, 1fr); } .legal-grid > * { min-width: 0; } }
-.pstores { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
-.pstore { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border: 1px solid var(--rule); border-radius: 99px; background: var(--paper); font-size: 14px; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; white-space: nowrap; }
-.pstore svg { width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.stat-row .stat-pstores { padding: 18px 20px; border-left: 0; display: grid; gap: 2px; align-content: start; }
-.stat-row .stat-pstores small { font-size: 14px; color: var(--ink-2); }
-@media (min-width: 961px) { .stat-row { grid-template-columns: 1.5fr repeat(4, 1fr); } }
-.stat-row .pstores { display: flex; padding: 0; border: 0; margin: 6px 0 4px; }
-.stat-row .pstore { font-size: 14px; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
-.stat-row .pstore { align-items: center; padding: 7px 14px 7px 10px; text-decoration: none; }
+.stat-row { grid-template-columns: repeat(4, 1fr); }
+.stat-row > div { border-left: 1px solid var(--rule); border-top: 0; }
+.stat-row > .stat-pstores { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 20px; border-left: 0; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.stat-row > div:nth-child(2) { border-left: 0; }
+.stat-pstores-t { display: grid; gap: 2px; }
+.stat-row .stat-pstores-t { padding: 0; border: 0; }
+.stat-row .stat-pstores-t small { font-size: 14px; }
+.pstores { display: flex; flex-wrap: wrap; gap: 10px; }
+.stat-row .pstores { display: flex; padding: 0; border: 0; margin: 0; }
+.stat-row .pstore { display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; text-transform: none; letter-spacing: 0; }
+.stat-row a.pstore { transition: border-color .15s, background .15s; }
 .stat-row a.pstore:hover { border-color: var(--green); background: var(--green-soft); }
-.stat-row .pstore svg { width: 22px; height: 22px; }
-.stat-row .pstore-t { display: grid; line-height: 1.2; font-size: 15px; font-weight: 650; text-transform: none; letter-spacing: 0; }
-.stat-row .pstore-t small { font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; text-transform: none; }
+.pstore-i { width: 38px; height: 38px; border-radius: 8px; background: var(--green-soft); display: grid; place-items: center; flex: none; }
+.stat-row .pstore svg { width: 22px; height: 22px; fill: none; stroke: var(--green-ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.stat-row .pstore-t { display: grid; line-height: 1.25; font-size: 15.5px; font-weight: 650; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.stat-row .pstore-t small { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.pstore-go { margin-left: 4px; color: var(--green); font-weight: 700; }
+@media (max-width: 960px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .stat-row > div:nth-child(3) { border-left: 1px solid var(--rule); }
+  .stat-row > div:nth-child(4) { border-left: 0; }
+  .stat-row > div:nth-child(n+4) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 720px) {
+  .stat-row > .stat-pstores { padding: 16px; }
+  .pstores { width: 100%; }
+  .stat-row .pstore { flex: 1 1 100%; }
+}
