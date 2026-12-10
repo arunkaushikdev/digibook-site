@@ -6,15 +6,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "9 Dec 2026, 17:00 IST"
+UPDATED = "10 Dec 2026, 09:45 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "1.0.2", "Pre-release, early access"),
-    ("Last update", "9 Dec 2026", "17:00 IST"),
+    ("Build", "1.1.0", "Pre-release, early access"),
+    ("Last update", "10 Dec 2026", "09:45 IST"),
 ]
 
 FIXED = [
+    ("10 Dec 2026", [
+        ("09:45", "New", "Connect the Android app to your shop's Main PC over Wi-Fi. Pair once with a six-digit code, then your ledgers, bills and reports are the Main PC's data."),
+        ("09:45", "New", "Make a bill on the phone and see it on the PC, or the other way round. The phone refreshes by itself when the PC changes."),
+        ("09:45", "New", "Find Main PC looks for your PC on the Wi-Fi, or type its address. A small badge shows Main PC or Offline, and the app reconnects when the Wi-Fi returns."),
+        ("09:45", "Safety", "While connected, the phone's own data is not changed or merged. Disconnect and you are back on the data stored on the phone."),
+        ("09:45", "Change", "Privacy policy and terms now explain how the phone connects to the Main PC and what stays on the phone."),
+    ]),
     ("9 Dec 2026", [
         ("17:00", "Release", "Digibook for Windows is available on the Microsoft Store, with a 3 month free trial."),
         ("17:00", "New", "The Windows app shows no ads, works offline and keeps your data on your PC."),
@@ -74,7 +81,7 @@ ROADMAP = [
         "Public launch on the Play Store",
     ]),
     ("Later", "Beyond the phone", [
-        "Mobile add-on, so the Android app can work with the Windows app over shop Wi-Fi",
+        "Mobile add-on plan in the Microsoft Store for phones that connect to the Windows app",
         "More GST filing helpers",
         "More reports, guided by what shops ask us for",
     ]),
