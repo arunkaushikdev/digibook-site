@@ -6,15 +6,29 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "10 Dec 2026, 09:45 IST"
+UPDATED = "11 Dec 2026, 18:34 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
     ("Build", "1.1.0", "Pre-release, early access"),
-    ("Last update", "10 Dec 2026", "09:45 IST"),
+    ("Last update", "11 Dec 2026", "18:34 IST"),
 ]
 
 FIXED = [
+    ("11 Dec 2026", [
+        ("18:34", "New", "Print choices on Windows and Android: pick A4 or A5 paper, or a 58 mm or 80 mm receipt roll, and a design. Digibook remembers the choice for each kind of document."),
+        ("18:34", "New", "On Windows, the print window lists your printers, shows a live preview, and can also save the page as a PDF. Ctrl+P opens it."),
+        ("18:34", "New", "Forgot PIN: an Owner makes a 16 character recovery key once in Settings. On the lock screen, Forgot PIN with that key sets a new PIN, and a fresh key is issued right away."),
+        ("18:34", "Safety", "After 5 wrong PINs in a row, Digibook waits 30 seconds before the next try. The wait doubles each time, up to 15 minutes, and a right PIN clears it."),
+        ("18:34", "New", "The PIN screen signs you in as soon as the PIN is typed, with moving dots on the button. If the PIN is wrong you can try again by hand."),
+        ("18:34", "New", "A new frosted lock screen shows your company logo over a soft blur of the Digibook mark."),
+        ("18:34", "New", "Windows locks itself after you stop using it, 10 minutes by default, and also when Windows locks or the PC sleeps. Ctrl+L locks at once. The screen and anything half typed stay as they were."),
+        ("18:34", "New", "On Android, the app asks for the PIN again when you come back to it after leaving it for a few seconds. Sharing a file does not lock it."),
+        ("18:34", "New", "Financial year settings: choose whether customer and supplier balances, cash and bank, stock value and GST carry into the next year. All are on by default."),
+        ("18:34", "New", "Home shows a Finish setting up card with your business, ledgers, items and first sale, and it can collapse to one line."),
+        ("18:34", "Change", "Settings is now its own page with a list of sections on the side. Sign out is an icon at the top right of the company card."),
+        ("18:34", "Fix", "Home spacing no longer squashes the cards, and the company badge no longer hides text behind it."),
+    ]),
     ("10 Dec 2026", [
         ("09:45", "New", "Connect the Android app to your shop's Main PC over Wi-Fi. Pair once with a six-digit code, then your ledgers, bills and reports are the Main PC's data."),
         ("09:45", "New", "Make a bill on the phone and see it on the PC, or the other way round. The phone refreshes by itself when the PC changes."),
@@ -61,6 +75,8 @@ FIXED = [
 ]
 
 PENDING = [
+    ("Store updates with the 11 Dec changes", "In progress", "info", "The Windows and Android builds that carry these changes are being tested before they go to the stores."),
+    ("Dot matrix and label printers", "Pending", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "Pending", "warn", "Single and Multi PC plans are being set up in the Microsoft Store. The 3 month free trial is already running."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
     ("Subscription plans in Play Console", "Pending", "warn", "Plans and prices need to be created before paid access can start."),
