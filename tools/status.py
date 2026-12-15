@@ -6,15 +6,21 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "11 Dec 2026, 18:34 IST"
+UPDATED = "15 Dec 2026, 13:56 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "1.1.0", "Pre-release, early access"),
-    ("Last update", "11 Dec 2026", "18:34 IST"),
+    ("Build", "1.2.0", "Pre-release, early access"),
+    ("Last update", "15 Dec 2026", "13:56 IST"),
 ]
 
 FIXED = [
+    ("15 Dec 2026", [
+        ("13:56", "Change", "Digibook is free until 30 April 2027 on Windows and Android, with every feature. Windows then needs a Microsoft Store subscription to add or change entries, and Android shows ads unless you subscribe."),
+        ("13:56", "New", "Help center on Windows (Shift+F1) and Android (More, then Help): search, popular questions and step by step guides for every feature."),
+        ("13:56", "New", "Check for updates shows the installed version and opens the store's updates page. Rate Digibook opens the store page where you can leave a review."),
+        ("13:56", "Change", "On Windows the company badge now stays in the bottom strip. Hover it or press Ctrl+J to open the company card."),
+    ]),
     ("11 Dec 2026", [
         ("18:34", "New", "Print choices on Windows and Android: pick A4 or A5 paper, or a 58 mm or 80 mm receipt roll, and a design. Digibook remembers the choice for each kind of document."),
         ("18:34", "New", "On Windows, the print window lists your printers, shows a live preview, and can also save the page as a PDF. Ctrl+P opens it."),
@@ -77,7 +83,7 @@ FIXED = [
 PENDING = [
     ("Store updates with the 11 Dec changes", "In progress", "info", "The Windows and Android builds that carry these changes are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Pending", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
-    ("Windows subscription plans", "Pending", "warn", "Single and Multi PC plans are being set up in the Microsoft Store. The 3 month free trial is already running."),
+    ("Windows subscription plans", "Pending", "warn", "Single and Multi PC plans are being set up in the Microsoft Store. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
     ("Subscription plans in Play Console", "Pending", "warn", "Plans and prices need to be created before paid access can start."),
     ("Live ad units", "Pending", "warn", "Test ads are used today. Real ad units are added before public release."),
