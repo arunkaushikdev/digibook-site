@@ -9,14 +9,14 @@ UPDATED = "17 Dec 2026"
 
 PLANS = [
     ("Single", "1 PC", "₹1,199", "per year", "₹199", "per month", [
-        "Full billing, GST, stock and reports on one PC",
-        "Works offline, your data stays on your PC",
-        "Phone and other PCs cannot connect to it",
+        "Billing, GST, stock, reports",
+        "Works offline on 1 PC",
+        "Data stays on your PC",
     ]),
     ("Multi", "Up to 3 PCs", "₹2,499", "per year", "₹299", "per month", [
         "Everything in Single",
-        "One Main PC plus up to 2 other PCs on the shop Wi-Fi",
-        "The Android app can connect to the Main PC",
+        "Main PC plus 2 more PCs",
+        "Android app connects too",
     ]),
 ]
 
@@ -39,16 +39,19 @@ def card(name, size, year, year_t, month, month_t, items):
     per = round(y / 12)
     width = round(y * 100 / full)
     lis = "".join(f"<li>{html.escape(i)}</li>" for i in items)
+    best = name == "Multi"
+    ribbon = '<span class="plan-ribbon">Best value</span>' if best else ""
+    perpc = f'<small class="plan-perpc">{inr(round(y / 3))} per PC a year</small>' if best else ""
     return (
-        f'<div class="road plan"><span class="road-tag">{html.escape(size)}</span><h3>{name}</h3>'
-        f'<div class="plan-price"><b>{year}</b><span>{year_t}</span></div>'
+        f'<div class="road plan{" plan--best" if best else ""}">{ribbon}<span class="road-tag">{html.escape(size)}</span><h3>{name}</h3>'
+        f'<div class="plan-price"><b>{year}</b><span>{year_t}</span></div>{perpc}'
         f'<div class="plan-save" data-save="{save}"><span class="plan-badge">Save <b class="count" data-to="{save}">{inr(save)}</b> a year</span>'
         f'<small>That is {pct}% less, about {free} months free, or just {inr(per)} a month.</small></div>'
         f'<div class="plan-bars" aria-label="Yearly costs {inr(y)}, twelve monthly payments cost {inr(full)}">'
         f'<div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>{inr(full)}</em></div>'
-        f'<div class="plan-bar plan-bar--best"><span>1 year, paid yearly</span><i style="--w:{width}%"></i><em>{inr(y)}</em></div></div>'
+        f'<div class="plan-bar plan-bar--best"><span>1 year, paid yearly <u>Best buy</u></span><i style="--w:{width}%"></i><em>{inr(y)}</em></div></div>'
         f'<div class="plan-price plan-price--alt"><b>{month}</b><span>{month_t}, cancel any time</span></div>'
-        f'<ul>{lis}</ul></div>'
+        f'<ul>{lis}</ul><a class="btn plan-btn" href="{MS_URL}" rel="noopener">Get {name} in Microsoft Store</a></div>'
     )
 
 
@@ -61,7 +64,6 @@ body = f'''<section class="hero plans-hero" style="padding-bottom:40px"><div cla
   <div class="sec-head plans-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
   <div class="roads plans">{"".join(card(*p) for p in PLANS)}</div>
   <p class="plan-fine">Savings compare twelve monthly payments with one yearly payment, at the prices on this page and before any taxes the Microsoft Store may add.</p>
-  <p class="plan-note"><a class="btn" href="{MS_URL}" rel="noopener">Open Digibook in the Microsoft Store</a></p>
 </div></section>
 <section class="sec" id="notes"><div class="wrap"><div class="legal-body" style="max-width:76ch">
   <section id="tax"><h2>Taxes</h2><p>The prices above are the plan prices we set in the Microsoft Store. Depending on your account and location, the Store may add GST or other taxes on top, or show them within the price. The Microsoft Store shows the full amount you will pay before you confirm a purchase, and that amount is what applies. Please check it there.</p></section>

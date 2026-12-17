@@ -542,3 +542,15 @@ input, select, textarea { font-size: 16px; }
 .plan.still .plan-bar i::after, .plan.still .plan-save, .plan.still .plan-bars { transition: none; animation: none; }
 @media (prefers-reduced-motion: reduce) { .plan .plan-save, .plan .plan-bars { opacity: 1; transform: none; transition: none; } .plan-bar i::after { transform: scaleX(1); transition: none; } .plan.in .plan-badge { animation: none; } }
 .plan-fine { text-align: center; color: var(--ink-2); font-size: 13.5px; margin-top: 20px; }
+
+.plans .plan { position: relative; background: linear-gradient(180deg, #fff 0, #fff 60%, #f7faf8 100%); border-color: var(--rule); box-shadow: 0 1px 2px rgba(20,33,61,.04), 0 12px 32px -18px rgba(20,33,61,.22); transition: transform .25s ease, box-shadow .25s ease; }
+.plans .plan:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(20,33,61,.05), 0 22px 44px -20px rgba(20,33,61,.3); }
+.plans .plan--best { border: 2px solid var(--green); background: linear-gradient(180deg, #f1f9f5 0, #fff 38%, #fff 100%); box-shadow: 0 2px 4px rgba(27,107,87,.08), 0 22px 48px -22px rgba(27,107,87,.45); }
+.plan-ribbon { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 5px 18px; border-radius: 99px; background: var(--green); color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 14px -6px rgba(27,107,87,.7); }
+.plan-perpc { color: var(--green-ink); font-weight: 600; font-size: 13.5px; margin-top: 4px; }
+.plan-bar u { text-decoration: none; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: var(--green-soft); color: var(--green-ink); font-size: 11.5px; font-weight: 700; letter-spacing: .03em; }
+.plans .plan ul { gap: 10px; }
+.plans .plan li { font-size: 15px; line-height: 1.4; white-space: nowrap; }
+.plan-btn { margin-top: 26px; width: 100%; justify-content: center; text-align: center; font-size: 15px; }
+.plans .plan--best .plan-btn { background: var(--green); border-color: var(--green); color: #fff; }
+@media (max-width: 960px) { .plans .plan li { white-space: normal; } }
