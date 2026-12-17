@@ -5,7 +5,6 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-MS_APP = "ms-windows-store://pdp/?productid=9NNS3ZCMTNHG"
 UPDATED = "17 Dec 2026"
 
 PLANS = [
@@ -54,7 +53,7 @@ def card(name, size, year, year_t, month, month_t, items):
         f'<div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>{inr(full)}</em></div>'
         f'<div class="plan-bar plan-bar--best"><span>1 year, paid yearly <u>Best buy</u></span><i style="--w:{width}%"></i><em>{inr(y)}</em></div></div>'
         f'<p class="plan-month">Or {month} {month_t}, cancel any time</p>'
-        f'<ul>{lis}</ul><a class="btn plan-btn" href="{MS_URL}" data-app="{MS_APP}" rel="noopener">Get {name} in Microsoft Store</a></div>'
+        f'<ul>{lis}</ul><a class="btn plan-btn" href="{MS_URL}" rel="noopener">Get {name} in Microsoft Store</a></div>'
     )
 
 
@@ -130,18 +129,6 @@ page = page.replace("</body>", """
       cards.forEach(function (c) { c.classList.toggle("plan--best", c.getAttribute("data-plan") === need); });
     });
   });
-  if (/Windows/i.test(navigator.userAgent)) {
-    document.querySelectorAll(".plan-btn").forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        var web = a.getAttribute("href");
-        var left = false;
-        window.addEventListener("blur", function () { left = true; }, { once: true });
-        window.location.href = a.getAttribute("data-app");
-        setTimeout(function () { if (!left && !document.hidden) window.location.href = web; }, 1800);
-      });
-    });
-  }
 })();
 </script>
 </body>""", 1)

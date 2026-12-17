@@ -57,3 +57,19 @@
     form.addEventListener("focusout", function (e) { var f = e.target.closest && e.target.closest(".field"); if (f) check(f); });
   });
 })();
+
+(function () {
+  if (!/Windows/i.test(navigator.userAgent)) return;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="apps.microsoft.com/detail/"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    var m = a.getAttribute("href").match(/detail\/([A-Za-z0-9]+)/);
+    if (!m) return;
+    e.preventDefault();
+    var web = a.getAttribute("href");
+    var left = false;
+    window.addEventListener("blur", function () { left = true; }, { once: true });
+    window.location.href = "ms-windows-store://pdp/?productid=" + m[1];
+    setTimeout(function () { if (!left && !document.hidden) window.location.href = web; }, 1800);
+  });
+})();
