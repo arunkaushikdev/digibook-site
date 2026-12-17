@@ -6,15 +6,25 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "15 Dec 2026, 13:56 IST"
+UPDATED = "17 Dec 2026, 18:05 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
     ("Build", "1.2.0", "Pre-release, early access"),
-    ("Last update", "15 Dec 2026", "13:56 IST"),
+    ("Last update", "17 Dec 2026", "18:05 IST"),
 ]
 
 FIXED = [
+    ("17 Dec 2026", [
+        ("18:05", "New", "A new PC or phone now asks on the first screen: Set up a new business, or Connect to my Main PC. Connecting no longer needs a company on the second device first."),
+        ("18:05", "New", "The Connect screen looks for your Main PC on the shop Wi-Fi by itself. Pick it or type the address, enter the 6-digit code, and the device opens the Main PC data."),
+        ("18:05", "Change", "On Windows, Settings now sits in the top bar after Reports, with Help and About as their own menus. Help holds the Help center and Keyboard shortcuts. About holds Check for updates, Rate this app and App info."),
+        ("18:05", "New", "When the window is narrow, the top bar items that do not fit fold into a ... menu. Hover it to see them, and hover Help or About to open their menus beside it."),
+        ("18:05", "Change", "A larger search box in the top bar that shows what you can search for, and a larger blue notification bell."),
+        ("18:05", "Change", "A cleaner About card with the app icon and version, and a soft wave across the tagline when Digibook starts."),
+        ("18:05", "Change", "Subscribe buttons in Settings now open the matching Single or Multi plan page in the Microsoft Store, yearly or monthly."),
+        ("18:05", "Fix", "Help topics now point to the new places for Help, About and connecting a second device."),
+    ]),
     ("15 Dec 2026", [
         ("13:56", "Change", "Digibook is free until 30 April 2027 on Windows and Android, with every feature. Windows then needs a Microsoft Store subscription to add or change entries, and Android shows ads unless you subscribe."),
         ("13:56", "New", "Help center on Windows (Shift+F1) and Android (More, then Help): search, popular questions and step by step guides for every feature."),
@@ -81,9 +91,9 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the 11 Dec changes", "In progress", "info", "The Windows and Android builds that carry these changes are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "The Windows and Android builds that carry the changes since 11 Dec are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Pending", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
-    ("Windows subscription plans", "Pending", "warn", "Single and Multi PC plans are being set up in the Microsoft Store. The free period runs until 30 April 2027."),
+    ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
     ("Subscription plans in Play Console", "Pending", "warn", "Plans and prices need to be created before paid access can start."),
     ("Live ad units", "Pending", "warn", "Test ads are used today. Real ad units are added before public release."),
