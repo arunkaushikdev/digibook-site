@@ -94,13 +94,13 @@ FIXED = [
 
 PENDING = [
     ("Store updates with the latest changes", "In progress", "info", "The Windows and Android builds that carry the changes since 11 Dec are being tested before they go to the stores."),
-    ("Dot matrix and label printers", "Pending", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
+    ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
-    ("Subscription plans in Play Console", "Pending", "warn", "Plans and prices need to be created before paid access can start."),
-    ("Live ad units", "Pending", "warn", "Test ads are used today. Real ad units are added before public release."),
-    ("Check on more phones", "Pending", "warn", "Navigation bar hiding, the new calendar and the in-app update card need a check on more Android versions and brands."),
-    ("Website contact form", "Pending", "warn", "Early access requests are collected by email while we invite shops one by one."),
+    ("Subscription plans in Play Console", "Planned", "warn", "Plans and prices need to be created before paid access can start."),
+    ("Live ad units", "Planned", "warn", "Test ads are used today. Real ad units are added before public release."),
+    ("Check on more phones", "Planned", "warn", "Navigation bar hiding, the new calendar and the in-app update card need a check on more Android versions and brands."),
+    ("Website contact form", "Planned", "warn", "Early access requests are collected by email while we invite shops one by one."),
 ]
 
 ROADMAP = [
@@ -153,7 +153,7 @@ def summary_html():
     fixed = sum(len(i) for _, i in FIXED)
     cells = [(a, b, c) for a, b, c in SUMMARY] + [
         ("Shipped", str(fixed), "Updates listed below"),
-        ("Pending", str(len(PENDING)), "Items on the list"),
+        ("Roadmap", str(len(PENDING)), "Items on the list"),
     ]
     def chip(url, icon, small, big):
         go = '<span class="pstore-go" aria-hidden="true">&rarr;</span>' if url else ''
@@ -170,8 +170,8 @@ def summary_html():
 
 
 body = f'''<section class="hero" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
-  <h1 style="font-size:clamp(38px,5.5vw,64px)">App updates</h1>
-  <p class="lead">What we fixed, what is still pending and where Digibook is going. Every entry has its date and time.</p>
+  <h1 style="font-size:clamp(38px,5.5vw,64px)">What's new</h1>
+  <p class="lead">What we fixed, what is on the roadmap and where Digibook is going. Every entry has its date and time.</p>
   <p class="hero-note">Last updated {UPDATED}</p>
 </div></div></section>
 <section class="sec" style="padding-top:8px"><div class="wrap">
@@ -182,11 +182,11 @@ body = f'''<section class="hero" style="padding-bottom:40px"><div class="wrap" s
   {fixed_html()}
 </div></section>
 <section class="sec" id="pending"><div class="wrap">
-  <div class="sec-head"><h2>Pending</h2><p class="lead">The work still open before a public release.</p></div>
+  <div class="sec-head"><h2>Roadmap</h2><p class="lead">The work still open before a public release.</p></div>
   <ul class="todo">{pending_html()}</ul>
 </div></section>
 <section class="sec tint" id="roadmap"><div class="wrap">
-  <div class="sec-head"><h2>Roadmap</h2><p class="lead">The order we plan to work in. Dates are announced here once they are firm.</p></div>
+  <div class="sec-head"><h2>Release plan</h2><p class="lead">The order we plan to work in. Dates are announced here once they are firm.</p></div>
   <div class="roads">{road_html()}</div>
 </div></section>
 <section class="sec cta"><div class="wrap">
@@ -197,13 +197,13 @@ body = f'''<section class="hero" style="padding-bottom:40px"><div class="wrap" s
 src = (ROOT / "features.html").read_text()
 main = re.search(r"<main>.*?</main>", src, re.S)
 page = src.replace(main.group(0), "<main>\n" + body + "\n</main>")
-page = page.replace("<title>Features | Digibook</title>", "<title>App updates | Digibook</title>")
+page = page.replace("<title>Features | Digibook</title>", "<title>What's new | Digibook</title>")
 desc_old = re.search(r'<meta name="description" content="[^"]*">', page).group(0)
-desc = "Date and time wise list of what Digibook fixed, what is pending and our roadmap."
+desc = "Date and time wise list of what Digibook fixed and what is on our roadmap."
 page = page.replace(desc_old, f'<meta name="description" content="{desc}">')
-page = page.replace('content="Features | Digibook"', 'content="App updates | Digibook"')
+page = page.replace('content="Features | Digibook"', 'content="What\'s new | Digibook"')
 page = re.sub(r'content="Billing, GST[^"]*"', f'content="{desc}"', page)
 page = page.replace(SITE + "features.html", SITE + "status.html")
 page = page.replace('<a href="features.html" aria-current="page">Features</a>', '<a href="features.html">Features</a>')
-page = page.replace('<a href="status.html">Updates</a>', '<a href="status.html" aria-current="page">Updates</a>')
+page = page.replace('<a href="status.html">What\'s new</a>', '<a href="status.html" aria-current="page">What\'s new</a>')
 (ROOT / "status.html").write_text(page)

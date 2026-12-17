@@ -23,7 +23,7 @@ def form(fid, compact=False):
   <div class="form-actions" style="margin-top:16px"><button class="btn green" type="submit">Request access</button><small>We reply within one working day.</small></div>
 </form>'''
 
-NAV = [("index.html", "Home"), ("features.html", "Features"), ("plans.html", "Plans"), ("about.html", "About"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("features.html", "Features"), ("plans.html", "Plans")]
 
 def page(fname, title, desc, body, extra_head=""):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a>' for h, t in NAV)
