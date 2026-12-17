@@ -31,13 +31,13 @@ def card(name, size, year, year_t, month, month_t, items):
     )
 
 
-body = f'''<section class="hero" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
+body = f'''<section class="hero plans-hero" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
   <h1 style="font-size:clamp(38px,5.5vw,64px)">Plans and prices</h1>
   <p class="lead">Digibook is free with every feature until 30 April 2027. After that, Windows needs a subscription from the Microsoft Store to add or change entries.</p>
   <p class="hero-note">Prices last checked {UPDATED}</p>
 </div></div></section>
 <section class="sec tint" id="windows"><div class="wrap">
-  <div class="sec-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
+  <div class="sec-head plans-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
   <div class="roads plans">{"".join(card(*p) for p in PLANS)}</div>
   <p class="plan-note"><a class="btn" href="{MS_URL}" rel="noopener">Open Digibook in the Microsoft Store</a></p>
 </div></section>

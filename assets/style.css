@@ -506,12 +506,20 @@ input, select, textarea { font-size: 16px; }
 .cx-stage[data-step="4"] .l4 { stroke: var(--green); animation: cx-flow .9s linear infinite; }
 .cx-stage[data-step="4"] .d-ph .scr { stroke: var(--green); fill: var(--green-soft); }
 
-.plans { grid-template-columns: repeat(2, 1fr); max-width: 860px; }
-.plan-price { display: flex; align-items: baseline; gap: 8px; }
-.plan-price b { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
-.plan-price span { color: var(--ink-2); font-size: 15px; }
-.plan-price--alt b { font-size: 22px; }
-.plan-note { margin-top: 24px; }
-@media (max-width: 960px) { .plans { grid-template-columns: 1fr; } }
+.plans { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 780px; margin: 0 auto; gap: 24px; }
+.plans .plan { padding: 32px 28px; gap: 0; text-align: center; justify-items: center; }
+.plans .plan h3 { font-size: 26px; margin: 14px 0 20px; }
+.plans .plan .road-tag { justify-self: center; }
+.plan-price { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
+.plan-price b { font-size: 42px; line-height: 1.1; letter-spacing: -.025em; }
+.plan-price span { color: var(--ink-2); font-size: 14.5px; }
+.plan-price--alt { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.plan-price--alt b { font-size: 24px; }
+.plans .plan ul { margin-top: 24px; width: 100%; text-align: left; padding-top: 20px; border-top: 1px solid var(--rule); }
+.plan-note { margin-top: 32px; text-align: center; }
+.plans-head { text-align: center; max-width: 60ch; margin: 0 auto 36px; }
+.plans-hero { text-align: center; }
+.plans-hero .hero-copy { margin: 0 auto; max-width: 62ch; }
+@media (max-width: 720px) { .plans { grid-template-columns: 1fr; max-width: 420px; } }
 .decl { border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); padding: 20px 22px; }
 .decl p + p, .decl p + ul, .decl ul + p { margin-top: 12px; }
