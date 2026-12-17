@@ -21,12 +21,33 @@ PLANS = [
 ]
 
 
+def num(t):
+    return int(t.replace("₹", "").replace(",", ""))
+
+
+def inr(n):
+    return "₹" + format(n, ",")
+
+
 def card(name, size, year, year_t, month, month_t, items):
+    y, m = num(year), num(month)
+    full = m * 12
+    save = full - y
+    pct = round(save * 100 / full)
+    free = round(save / m, 1)
+    free = int(free) if free == int(free) else free
+    per = round(y / 12)
+    width = round(y * 100 / full)
     lis = "".join(f"<li>{html.escape(i)}</li>" for i in items)
     return (
         f'<div class="road plan"><span class="road-tag">{html.escape(size)}</span><h3>{name}</h3>'
         f'<div class="plan-price"><b>{year}</b><span>{year_t}</span></div>'
-        f'<div class="plan-price plan-price--alt"><b>{month}</b><span>{month_t}</span></div>'
+        f'<div class="plan-save" data-save="{save}"><span class="plan-badge">Save <b class="count" data-to="{save}">{inr(save)}</b> a year</span>'
+        f'<small>That is {pct}% less, about {free} months free, or just {inr(per)} a month.</small></div>'
+        f'<div class="plan-bars" aria-label="Yearly costs {inr(y)}, twelve monthly payments cost {inr(full)}">'
+        f'<div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>{inr(full)}</em></div>'
+        f'<div class="plan-bar plan-bar--best"><span>1 year, paid yearly</span><i style="--w:{width}%"></i><em>{inr(y)}</em></div></div>'
+        f'<div class="plan-price plan-price--alt"><b>{month}</b><span>{month_t}, cancel any time</span></div>'
         f'<ul>{lis}</ul></div>'
     )
 
@@ -39,6 +60,7 @@ body = f'''<section class="hero plans-hero" style="padding-bottom:40px"><div cla
 <section class="sec tint" id="windows"><div class="wrap">
   <div class="sec-head plans-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
   <div class="roads plans">{"".join(card(*p) for p in PLANS)}</div>
+  <p class="plan-fine">Savings compare twelve monthly payments with one yearly payment, at the prices on this page and before any taxes the Microsoft Store may add.</p>
   <p class="plan-note"><a class="btn" href="{MS_URL}" rel="noopener">Open Digibook in the Microsoft Store</a></p>
 </div></section>
 <section class="sec" id="notes"><div class="wrap"><div class="legal-body" style="max-width:76ch">
@@ -65,4 +87,33 @@ page = re.sub(r'content="Billing, GST[^"]*"', f'content="{desc}"', page)
 page = page.replace(SITE + "features.html", SITE + "plans.html")
 page = page.replace('<a href="features.html" aria-current="page">Features</a>', '<a href="features.html">Features</a>')
 page = page.replace('<a href="plans.html">Plans</a>', '<a href="plans.html" aria-current="page">Plans</a>', 1)
+page = page.replace("</body>", """
+<script>
+(function () {
+  var cards = document.querySelectorAll(".plan");
+  var counts = document.querySelectorAll(".count");
+  function fmt(n) { return "\u20b9" + n.toLocaleString("en-IN"); }
+  function run(card) {
+    card.classList.add("in");
+    var c = card.querySelector(".count");
+    var to = +c.getAttribute("data-to");
+    var t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / 1100);
+      c.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
+  if (still) { cards.forEach(function (c) { c.classList.add("in", "still"); }); return; }
+  counts.forEach(function (c) { c.textContent = fmt(0); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+</script>
+</body>""", 1)
 (ROOT / "plans.html").write_text(page)

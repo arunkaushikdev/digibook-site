@@ -28,7 +28,8 @@
 </div></div></section>
 <section class="sec tint" id="windows"><div class="wrap">
   <div class="sec-head plans-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
-  <div class="roads plans"><div class="road plan"><span class="road-tag">1 PC</span><h3>Single</h3><div class="plan-price"><b>₹1,199</b><span>per year</span></div><div class="plan-price plan-price--alt"><b>₹199</b><span>per month</span></div><ul><li>Full billing, GST, stock and reports on one PC</li><li>Works offline, your data stays on your PC</li><li>Phone and other PCs cannot connect to it</li></ul></div><div class="road plan"><span class="road-tag">Up to 3 PCs</span><h3>Multi</h3><div class="plan-price"><b>₹2,499</b><span>per year</span></div><div class="plan-price plan-price--alt"><b>₹299</b><span>per month</span></div><ul><li>Everything in Single</li><li>One Main PC plus up to 2 other PCs on the shop Wi-Fi</li><li>The Android app can connect to the Main PC</li></ul></div></div>
+  <div class="roads plans"><div class="road plan"><span class="road-tag">1 PC</span><h3>Single</h3><div class="plan-price"><b>₹1,199</b><span>per year</span></div><div class="plan-save" data-save="1189"><span class="plan-badge">Save <b class="count" data-to="1189">₹1,189</b> a year</span><small>That is 50% less, about 6 months free, or just ₹100 a month.</small></div><div class="plan-bars" aria-label="Yearly costs ₹1,199, twelve monthly payments cost ₹2,388"><div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>₹2,388</em></div><div class="plan-bar plan-bar--best"><span>1 year, paid yearly</span><i style="--w:50%"></i><em>₹1,199</em></div></div><div class="plan-price plan-price--alt"><b>₹199</b><span>per month, cancel any time</span></div><ul><li>Full billing, GST, stock and reports on one PC</li><li>Works offline, your data stays on your PC</li><li>Phone and other PCs cannot connect to it</li></ul></div><div class="road plan"><span class="road-tag">Up to 3 PCs</span><h3>Multi</h3><div class="plan-price"><b>₹2,499</b><span>per year</span></div><div class="plan-save" data-save="1089"><span class="plan-badge">Save <b class="count" data-to="1089">₹1,089</b> a year</span><small>That is 30% less, about 3.6 months free, or just ₹208 a month.</small></div><div class="plan-bars" aria-label="Yearly costs ₹2,499, twelve monthly payments cost ₹3,588"><div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>₹3,588</em></div><div class="plan-bar plan-bar--best"><span>1 year, paid yearly</span><i style="--w:70%"></i><em>₹2,499</em></div></div><div class="plan-price plan-price--alt"><b>₹299</b><span>per month, cancel any time</span></div><ul><li>Everything in Single</li><li>One Main PC plus up to 2 other PCs on the shop Wi-Fi</li><li>The Android app can connect to the Main PC</li></ul></div></div>
+  <p class="plan-fine">Savings compare twelve monthly payments with one yearly payment, at the prices on this page and before any taxes the Microsoft Store may add.</p>
   <p class="plan-note"><a class="btn" href="https://apps.microsoft.com/detail/9NNS3ZCMTNHG" rel="noopener">Open Digibook in the Microsoft Store</a></p>
 </div></section>
 <section class="sec" id="notes"><div class="wrap"><div class="legal-body" style="max-width:76ch">
@@ -71,5 +72,33 @@
 </dialog>
 <script src="assets/site.js" defer></script>
 <script src="assets/motion.js" defer></script>
+
+<script>
+(function () {
+  var cards = document.querySelectorAll(".plan");
+  var counts = document.querySelectorAll(".count");
+  function fmt(n) { return "₹" + n.toLocaleString("en-IN"); }
+  function run(card) {
+    card.classList.add("in");
+    var c = card.querySelector(".count");
+    var to = +c.getAttribute("data-to");
+    var t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / 1100);
+      c.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
+  if (still) { cards.forEach(function (c) { c.classList.add("in", "still"); }); return; }
+  counts.forEach(function (c) { c.textContent = fmt(0); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+</script>
 </body>
 </html>
