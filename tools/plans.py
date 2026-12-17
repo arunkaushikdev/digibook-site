@@ -41,22 +41,23 @@ def card(name, size, year, year_t, month, month_t, items):
     lis = "".join(f"<li>{html.escape(i)}</li>" for i in items)
     best = name == "Multi"
     ribbon = '<span class="plan-ribbon">Best value</span>' if best else ""
-    perpc = f'<small class="plan-perpc">{inr(round(y / 3))} per PC a year</small>' if best else ""
+    extra = f", {inr(round(y / 3))} per PC" if best else ""
     return (
-        f'<div class="road plan{" plan--best" if best else ""}">{ribbon}<span class="road-tag">{html.escape(size)}</span><h3>{name}</h3>'
-        f'<div class="plan-price"><b>{year}</b><span>{year_t}</span></div>{perpc}'
-        f'<div class="plan-save" data-save="{save}"><span class="plan-badge">Save <b class="count" data-to="{save}">{inr(save)}</b> a year</span>'
-        f'<small>That is {pct}% less, about {free} months free, or just {inr(per)} a month.</small></div>'
+        f'<div class="road plan{" plan--best" if best else ""}">{ribbon}'
+        f'<div class="plan-top"><h3>{name}</h3><span class="road-tag">{html.escape(size)}</span></div>'
+        f'<div class="plan-price"><b>{year}</b><span>{year_t}</span></div>'
+        f'<div class="plan-save"><span class="plan-badge">Save <b class="count" data-to="{save}">{inr(save)}</b> a year</span>'
+        f'<small>{pct}% less, about {free} months free{extra}</small></div>'
         f'<div class="plan-bars" aria-label="Yearly costs {inr(y)}, twelve monthly payments cost {inr(full)}">'
         f'<div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>{inr(full)}</em></div>'
         f'<div class="plan-bar plan-bar--best"><span>1 year, paid yearly <u>Best buy</u></span><i style="--w:{width}%"></i><em>{inr(y)}</em></div></div>'
-        f'<div class="plan-price plan-price--alt"><b>{month}</b><span>{month_t}, cancel any time</span></div>'
+        f'<p class="plan-month">Or {month} {month_t}, cancel any time</p>'
         f'<ul>{lis}</ul><a class="btn plan-btn" href="{MS_URL}" rel="noopener">Get {name} in Microsoft Store</a></div>'
     )
 
 
-body = f'''<section class="hero plans-hero" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
-  <h1 style="font-size:clamp(38px,5.5vw,64px)">Plans and prices</h1>
+body = f'''<section class="hero plans-hero" style="padding-top:36px;padding-bottom:20px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
+  <h1 style="font-size:clamp(32px,4vw,46px)">Plans and prices</h1>
   <p class="lead">Digibook is free with every feature until 30 April 2027. After that, Windows needs a subscription from the Microsoft Store to add or change entries.</p>
   <p class="hero-note">Prices last checked {UPDATED}</p>
 </div></div></section>
