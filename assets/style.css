@@ -505,3 +505,13 @@ input, select, textarea { font-size: 16px; }
 .cx-stage .cx-router text, .cx-stage .d-ph text { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
 .cx-stage[data-step="4"] .l4 { stroke: var(--green); animation: cx-flow .9s linear infinite; }
 .cx-stage[data-step="4"] .d-ph .scr { stroke: var(--green); fill: var(--green-soft); }
+
+.plans { grid-template-columns: repeat(2, 1fr); max-width: 860px; }
+.plan-price { display: flex; align-items: baseline; gap: 8px; }
+.plan-price b { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+.plan-price span { color: var(--ink-2); font-size: 15px; }
+.plan-price--alt b { font-size: 22px; }
+.plan-note { margin-top: 24px; }
+@media (max-width: 960px) { .plans { grid-template-columns: 1fr; } }
+.decl { border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); padding: 20px 22px; }
+.decl p + p, .decl p + ul, .decl ul + p { margin-top: 12px; }

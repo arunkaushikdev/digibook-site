@@ -6,16 +6,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "17 Dec 2026, 18:05 IST"
+UPDATED = "17 Dec 2026, 19:10 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
     ("Build", "1.2.0", "Pre-release, early access"),
-    ("Last update", "17 Dec 2026", "18:05 IST"),
+    ("Last update", "17 Dec 2026", "19:10 IST"),
 ]
 
 FIXED = [
     ("17 Dec 2026", [
+        ("19:10", "New", "A new Plans page shows the Windows plan prices: Single is 1,199 rupees a year or 199 a month, and Multi is 2,499 a year or 299 a month. It also says that the Microsoft Store may add taxes, and that prices may change."),
+        ("19:10", "New", "A clear data declaration in the Terms of use: Digibook does not collect your business data, so you keep your own backups and are responsible for the data on your devices."),
         ("18:05", "New", "A new PC or phone now asks on the first screen: Set up a new business, or Connect to my Main PC. Connecting no longer needs a company on the second device first."),
         ("18:05", "New", "The Connect screen looks for your Main PC on the shop Wi-Fi by itself. Pick it or type the address, enter the 6-digit code, and the device opens the Main PC data."),
         ("18:05", "Change", "On Windows, Settings now sits in the top bar after Reports, with Help and About as their own menus. Help holds the Help center and Keyboard shortcuts. About holds Check for updates, Rate this app and App info."),

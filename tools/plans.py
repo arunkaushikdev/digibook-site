@@ -1,0 +1,68 @@
+import html
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://arunkaushikdev.github.io/digibook-site/"
+MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
+UPDATED = "17 Dec 2026"
+
+PLANS = [
+    ("Single", "1 PC", "₹1,199", "per year", "₹199", "per month", [
+        "Full billing, GST, stock and reports on one PC",
+        "Works offline, your data stays on your PC",
+        "Phone and other PCs cannot connect to it",
+    ]),
+    ("Multi", "Up to 3 PCs", "₹2,499", "per year", "₹299", "per month", [
+        "Everything in Single",
+        "One Main PC plus up to 2 other PCs on the shop Wi-Fi",
+        "The Android app can connect to the Main PC",
+    ]),
+]
+
+
+def card(name, size, year, year_t, month, month_t, items):
+    lis = "".join(f"<li>{html.escape(i)}</li>" for i in items)
+    return (
+        f'<div class="road plan"><span class="road-tag">{html.escape(size)}</span><h3>{name}</h3>'
+        f'<div class="plan-price"><b>{year}</b><span>{year_t}</span></div>'
+        f'<div class="plan-price plan-price--alt"><b>{month}</b><span>{month_t}</span></div>'
+        f'<ul>{lis}</ul></div>'
+    )
+
+
+body = f'''<section class="hero" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr"><div class="hero-copy">
+  <h1 style="font-size:clamp(38px,5.5vw,64px)">Plans and prices</h1>
+  <p class="lead">Digibook is free with every feature until 30 April 2027. After that, Windows needs a subscription from the Microsoft Store to add or change entries.</p>
+  <p class="hero-note">Prices last checked {UPDATED}</p>
+</div></div></section>
+<section class="sec tint" id="windows"><div class="wrap">
+  <div class="sec-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
+  <div class="roads plans">{"".join(card(*p) for p in PLANS)}</div>
+  <p class="plan-note"><a class="btn" href="{MS_URL}" rel="noopener">Open Digibook in the Microsoft Store</a></p>
+</div></section>
+<section class="sec" id="notes"><div class="wrap"><div class="legal-body" style="max-width:76ch">
+  <section id="tax"><h2>Taxes</h2><p>The prices above are the plan prices we set in the Microsoft Store. Depending on your account and location, the Store may add GST or other taxes on top, or show them within the price. The Microsoft Store shows the full amount you will pay before you confirm a purchase, and that amount is what applies. Please check it there.</p></section>
+  <section id="change"><h2>Prices may change</h2><p>Prices on this page are for information. They may change at any time, and a change applies to purchases made after it. The price shown in the Microsoft Store when you buy is the price that applies. We update this page when prices change, but the Store is the final word.</p></section>
+  <section id="free"><h2>Free period, Android and what happens after</h2><ul><li>Until 30 April 2027, Windows and Android are free with all features.</li><li>After that, the Windows app becomes read-only without a subscription. Your data is not deleted: you can still open, view, search, print and export everything.</li><li>On Android, the free version shows ads after that date. An ad-free subscription will be sold through Google Play, and its price will be shown in Google Play before you buy.</li><li>A Mobile add-on for phones that connect to the Windows app may be offered later. Its price is not set yet.</li></ul></section>
+  <section id="billing"><h2>Buying, cancelling and refunds</h2><p>Subscriptions are billed and renewed by the Microsoft Store (and Google Play for Android) under their own terms. You can cancel any time from your Microsoft account or Google Play subscriptions page. Refunds follow Microsoft's or Google's refund policy. If something went wrong after you paid, write to <a href="mailto:arun.idevs@gmail.com">arun.idevs@gmail.com</a> with your order details. See our <a href="terms.html#payments">Terms of use</a> for details.</p></section>
+  <section id="data"><h2>Your data stays yours</h2><p>A subscription does not change where your data lives. Digibook does not collect your business data. It stays on your PC or phone, or on your Main PC. We cannot see, recover or restore it, so please keep your own backups. Read the full <a href="terms.html#data-declaration">data declaration</a> and our <a href="privacy.html">Privacy policy</a>.</p></section>
+</div></div></section>
+<section class="sec cta"><div class="wrap">
+  <div><h2>Questions about plans?</h2><p>Write to us and we will help you pick the right one for your shop.</p></div>
+  <a class="btn" href="contact.html" data-demo>Contact us</a>
+</div></section>'''
+
+src = (ROOT / "features.html").read_text()
+main = re.search(r"<main>.*?</main>", src, re.S)
+page = src.replace(main.group(0), "<main>\n" + body + "\n</main>")
+page = page.replace("<title>Features | Digibook</title>", "<title>Plans and prices | Digibook</title>")
+desc = "Digibook plans and prices for Windows. Free until 30 April 2027, then Single and Multi plans in the Microsoft Store."
+desc_old = re.search(r'<meta name="description" content="[^"]*">', page).group(0)
+page = page.replace(desc_old, f'<meta name="description" content="{desc}">')
+page = page.replace('content="Features | Digibook"', 'content="Plans and prices | Digibook"')
+page = re.sub(r'content="Billing, GST[^"]*"', f'content="{desc}"', page)
+page = page.replace(SITE + "features.html", SITE + "plans.html")
+page = page.replace('<a href="features.html" aria-current="page">Features</a>', '<a href="features.html">Features</a>')
+page = page.replace('<a href="plans.html">Plans</a>', '<a href="plans.html" aria-current="page">Plans</a>', 1)
+(ROOT / "plans.html").write_text(page)
