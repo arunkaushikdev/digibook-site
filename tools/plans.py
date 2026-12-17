@@ -5,6 +5,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
+MS_APP = "ms-windows-store://pdp/?productid=9NNS3ZCMTNHG"
 UPDATED = "17 Dec 2026"
 
 PLANS = [
@@ -39,11 +40,12 @@ def card(name, size, year, year_t, month, month_t, items):
     per = round(y / 12)
     width = round(y * 100 / full)
     lis = "".join(f"<li>{html.escape(i)}</li>" for i in items)
-    best = name == "Multi"
-    ribbon = '<span class="plan-ribbon">Best value</span>' if best else ""
-    extra = f", {inr(round(y / 3))} per PC" if best else ""
+    best = name == "Single"
+    label = "Best for 1 PC" if name == "Single" else "Best for 2 to 3 PCs"
+    ribbon = f'<span class="plan-ribbon">{label}</span>'
+    extra = f", {inr(round(y / 3))} per PC with 3 PCs" if name == "Multi" else ""
     return (
-        f'<div class="road plan{" plan--best" if best else ""}">{ribbon}'
+        f'<div class="road plan{" plan--best" if best else ""}" data-plan="{name}">{ribbon}'
         f'<div class="plan-top"><h3>{name}</h3><span class="road-tag">{html.escape(size)}</span></div>'
         f'<div class="plan-price"><b>{year}</b><span>{year_t}</span></div>'
         f'<div class="plan-save"><span class="plan-badge">Save <b class="count" data-to="{save}">{inr(save)}</b> a year</span>'
@@ -52,7 +54,7 @@ def card(name, size, year, year_t, month, month_t, items):
         f'<div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>{inr(full)}</em></div>'
         f'<div class="plan-bar plan-bar--best"><span>1 year, paid yearly <u>Best buy</u></span><i style="--w:{width}%"></i><em>{inr(y)}</em></div></div>'
         f'<p class="plan-month">Or {month} {month_t}, cancel any time</p>'
-        f'<ul>{lis}</ul><a class="btn plan-btn" href="{MS_URL}" rel="noopener">Get {name} in Microsoft Store</a></div>'
+        f'<ul>{lis}</ul><a class="btn plan-btn" href="{MS_URL}" data-app="{MS_APP}" rel="noopener">Get {name} in Microsoft Store</a></div>'
     )
 
 
@@ -63,6 +65,8 @@ body = f'''<section class="hero plans-hero" style="padding-top:36px;padding-bott
 </div></div></section>
 <section class="sec tint" id="windows"><div class="wrap">
   <div class="sec-head plans-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
+  <div class="plan-need" role="group" aria-label="How many PCs will use Digibook"><span>How many PCs will use Digibook?</span><button type="button" class="on" aria-pressed="true" data-need="Single">1 PC</button><button type="button" aria-pressed="false" data-need="Multi">2 or 3 PCs</button></div>
+  <p class="plan-need-note">Only Multi lets several PCs share one company's data, so pick it if you need more than one PC.</p>
   <div class="roads plans">{"".join(card(*p) for p in PLANS)}</div>
   <p class="plan-fine">Savings compare twelve monthly payments with one yearly payment, at the prices on this page and before any taxes the Microsoft Store may add.</p>
 </div></section>
@@ -116,6 +120,29 @@ page = page.replace("</body>", """
     es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
   }, { threshold: 0.35 });
   cards.forEach(function (c) { io.observe(c); });
+})();
+(function () {
+  var btns = document.querySelectorAll(".plan-need button");
+  var cards = document.querySelectorAll(".plan");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var need = b.getAttribute("data-need");
+      btns.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      cards.forEach(function (c) { c.classList.toggle("plan--best", c.getAttribute("data-plan") === need); });
+    });
+  });
+  if (/Windows/i.test(navigator.userAgent)) {
+    document.querySelectorAll(".plan-btn").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var web = a.getAttribute("href");
+        var left = false;
+        window.addEventListener("blur", function () { left = true; }, { once: true });
+        window.location.href = a.getAttribute("data-app");
+        setTimeout(function () { if (!left && !document.hidden) window.location.href = web; }, 1800);
+      });
+    });
+  }
 })();
 </script>
 </body>""", 1)

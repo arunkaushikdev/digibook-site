@@ -28,7 +28,9 @@
 </div></div></section>
 <section class="sec tint" id="windows"><div class="wrap">
   <div class="sec-head plans-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
-  <div class="roads plans"><div class="road plan"><div class="plan-top"><h3>Single</h3><span class="road-tag">1 PC</span></div><div class="plan-price"><b>₹1,199</b><span>per year</span></div><div class="plan-save"><span class="plan-badge">Save <b class="count" data-to="1189">₹1,189</b> a year</span><small>50% less, about 6 months free</small></div><div class="plan-bars" aria-label="Yearly costs ₹1,199, twelve monthly payments cost ₹2,388"><div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>₹2,388</em></div><div class="plan-bar plan-bar--best"><span>1 year, paid yearly <u>Best buy</u></span><i style="--w:50%"></i><em>₹1,199</em></div></div><p class="plan-month">Or ₹199 per month, cancel any time</p><ul><li>Billing, GST, stock, reports</li><li>Works offline on 1 PC</li><li>Data stays on your PC</li></ul><a class="btn plan-btn" href="https://apps.microsoft.com/detail/9NNS3ZCMTNHG" rel="noopener">Get Single in Microsoft Store</a></div><div class="road plan plan--best"><span class="plan-ribbon">Best value</span><div class="plan-top"><h3>Multi</h3><span class="road-tag">Up to 3 PCs</span></div><div class="plan-price"><b>₹2,499</b><span>per year</span></div><div class="plan-save"><span class="plan-badge">Save <b class="count" data-to="1089">₹1,089</b> a year</span><small>30% less, about 3.6 months free, ₹833 per PC</small></div><div class="plan-bars" aria-label="Yearly costs ₹2,499, twelve monthly payments cost ₹3,588"><div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>₹3,588</em></div><div class="plan-bar plan-bar--best"><span>1 year, paid yearly <u>Best buy</u></span><i style="--w:70%"></i><em>₹2,499</em></div></div><p class="plan-month">Or ₹299 per month, cancel any time</p><ul><li>Everything in Single</li><li>Main PC plus 2 more PCs</li><li>Android app connects too</li></ul><a class="btn plan-btn" href="https://apps.microsoft.com/detail/9NNS3ZCMTNHG" rel="noopener">Get Multi in Microsoft Store</a></div></div>
+  <div class="plan-need" role="group" aria-label="How many PCs will use Digibook"><span>How many PCs will use Digibook?</span><button type="button" class="on" aria-pressed="true" data-need="Single">1 PC</button><button type="button" aria-pressed="false" data-need="Multi">2 or 3 PCs</button></div>
+  <p class="plan-need-note">Only Multi lets several PCs share one company's data, so pick it if you need more than one PC.</p>
+  <div class="roads plans"><div class="road plan plan--best" data-plan="Single"><span class="plan-ribbon">Best for 1 PC</span><div class="plan-top"><h3>Single</h3><span class="road-tag">1 PC</span></div><div class="plan-price"><b>₹1,199</b><span>per year</span></div><div class="plan-save"><span class="plan-badge">Save <b class="count" data-to="1189">₹1,189</b> a year</span><small>50% less, about 6 months free</small></div><div class="plan-bars" aria-label="Yearly costs ₹1,199, twelve monthly payments cost ₹2,388"><div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>₹2,388</em></div><div class="plan-bar plan-bar--best"><span>1 year, paid yearly <u>Best buy</u></span><i style="--w:50%"></i><em>₹1,199</em></div></div><p class="plan-month">Or ₹199 per month, cancel any time</p><ul><li>Billing, GST, stock, reports</li><li>Works offline on 1 PC</li><li>Data stays on your PC</li></ul><a class="btn plan-btn" href="https://apps.microsoft.com/detail/9NNS3ZCMTNHG" data-app="ms-windows-store://pdp/?productid=9NNS3ZCMTNHG" rel="noopener">Get Single in Microsoft Store</a></div><div class="road plan" data-plan="Multi"><span class="plan-ribbon">Best for 2 to 3 PCs</span><div class="plan-top"><h3>Multi</h3><span class="road-tag">Up to 3 PCs</span></div><div class="plan-price"><b>₹2,499</b><span>per year</span></div><div class="plan-save"><span class="plan-badge">Save <b class="count" data-to="1089">₹1,089</b> a year</span><small>30% less, about 3.6 months free, ₹833 per PC with 3 PCs</small></div><div class="plan-bars" aria-label="Yearly costs ₹2,499, twelve monthly payments cost ₹3,588"><div class="plan-bar"><span>12 months, paid monthly</span><i style="--w:100%"></i><em>₹3,588</em></div><div class="plan-bar plan-bar--best"><span>1 year, paid yearly <u>Best buy</u></span><i style="--w:70%"></i><em>₹2,499</em></div></div><p class="plan-month">Or ₹299 per month, cancel any time</p><ul><li>Everything in Single</li><li>Main PC plus 2 more PCs</li><li>Android app connects too</li></ul><a class="btn plan-btn" href="https://apps.microsoft.com/detail/9NNS3ZCMTNHG" data-app="ms-windows-store://pdp/?productid=9NNS3ZCMTNHG" rel="noopener">Get Multi in Microsoft Store</a></div></div>
   <p class="plan-fine">Savings compare twelve monthly payments with one yearly payment, at the prices on this page and before any taxes the Microsoft Store may add.</p>
 </div></section>
 <section class="sec" id="notes"><div class="wrap"><div class="legal-body" style="max-width:76ch">
@@ -97,6 +99,29 @@
     es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
   }, { threshold: 0.35 });
   cards.forEach(function (c) { io.observe(c); });
+})();
+(function () {
+  var btns = document.querySelectorAll(".plan-need button");
+  var cards = document.querySelectorAll(".plan");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var need = b.getAttribute("data-need");
+      btns.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      cards.forEach(function (c) { c.classList.toggle("plan--best", c.getAttribute("data-plan") === need); });
+    });
+  });
+  if (/Windows/i.test(navigator.userAgent)) {
+    document.querySelectorAll(".plan-btn").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var web = a.getAttribute("href");
+        var left = false;
+        window.addEventListener("blur", function () { left = true; }, { once: true });
+        window.location.href = a.getAttribute("data-app");
+        setTimeout(function () { if (!left && !document.hidden) window.location.href = web; }, 1800);
+      });
+    });
+  }
 })();
 </script>
 </body>
