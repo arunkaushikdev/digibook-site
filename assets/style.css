@@ -593,3 +593,8 @@ input, select, textarea { font-size: 16px; }
 .plans .plan .plan-btn { background: var(--ink); border-color: var(--ink); color: #fff; transition: background .2s, border-color .2s; }
 .plans .plan--best .plan-btn { background: var(--green); border-color: var(--green); }
 .plan-fine { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+.plan-need { margin-bottom: 26px; }
+.plans-head { margin-bottom: 14px; }
+.plans-head p { margin-bottom: 0; }
+ul.plan-fine { max-width: 760px; margin: 22px auto 0; padding: 0 0 0 20px; display: grid; gap: 6px; text-align: left; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }

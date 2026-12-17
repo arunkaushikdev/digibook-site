@@ -43,7 +43,7 @@ def card(name, size, year, year_t, month, month_t, items):
     best = name == "Single"
     label = "Best for 1 PC" if name == "Single" else "Best for 2 to 3 PCs"
     ribbon = f'<span class="plan-ribbon">{label}</span>'
-    extra = f", {inr(round(y / 3))} per PC with 3 PCs" if name == "Multi" else ""
+    extra = ""
     return (
         f'<div class="road plan{" plan--best" if best else ""}" data-plan="{name}">{ribbon}'
         f'<div class="plan-top"><h3>{name}</h3><span class="road-tag">{html.escape(size)}</span></div>'
@@ -66,9 +66,8 @@ body = f'''<section class="hero plans-hero" style="padding-top:36px;padding-bott
 <section class="sec tint" id="windows"><div class="wrap">
   <div class="sec-head plans-head"><h2>Windows plans</h2><p class="lead">Sold monthly or yearly through the Microsoft Store. Prices are in Indian rupees.</p></div>
   <div class="plan-need" role="group" aria-label="How many PCs will use Digibook"><span>How many PCs will use Digibook?</span><button type="button" class="on" aria-pressed="true" data-need="Single">1 PC</button><button type="button" aria-pressed="false" data-need="Multi">2 or 3 PCs</button></div>
-  <p class="plan-need-note">Only Multi lets several PCs share one company's data, so pick it if you need more than one PC.</p>
   <div class="roads plans">{"".join(card(*p) for p in PLANS)}</div>
-  <p class="plan-fine">Savings compare twelve monthly payments with one yearly payment, at the prices on this page and before any taxes the Microsoft Store may add.</p>
+  <ul class="plan-fine"><li>Only Multi lets several PCs share one company's data, so pick it if you need more than one PC.</li><li>Savings compare twelve monthly payments with one yearly payment, at the prices on this page and before any taxes the Microsoft Store may add.</li></ul>
 </div></section>
 <section class="sec" id="notes"><div class="wrap"><div class="legal-body" style="max-width:76ch">
   <section id="tax"><h2>Taxes</h2><p>The prices above are the plan prices we set in the Microsoft Store. Depending on your account and location, the Store may add GST or other taxes on top, or show them within the price. The Microsoft Store shows the full amount you will pay before you confirm a purchase, and that amount is what applies. Please check it there.</p></section>
