@@ -6,15 +6,53 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "17 Dec 2026, 19:10 IST"
+UPDATED = "22 Dec 2026, 02:15 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "1.2.0", "Pre-release, early access"),
-    ("Last update", "17 Dec 2026", "19:10 IST"),
+    ("Build", "Android 1.5.0, Windows 1.0.9", "Pre-release, early access"),
+    ("Last update", "22 Dec 2026", "02:15 IST"),
 ]
 
 FIXED = [
+    ("22 Dec 2026", [
+        ("02:15", "Release", "These changes are in Android 1.5.0 and Windows 1.0.9, which go to the stores after testing."),
+        ("02:10", "New", "Bundles: make a kit or combo from several items, give it a fixed price or the sum of its parts, and sell it on a bill. Stock comes off every item inside the bundle. A bundle already used in a bill cannot be deleted, only marked inactive."),
+        ("02:10", "New", "Price list on sale bills: every ledger keeps its default price list, and you can pick another one for a single bill. The lines follow the list you choose. New bills start from the ledger default again."),
+        ("02:10", "New", "Three more price levels, Rate-D, Rate-E and Rate-F, on items and in the ledger price list."),
+        ("02:10", "New", "Multi unit billing: sell in strips, boxes or cartons and set a default unit for sale and for purchase on each item. Sell 2 strips and 3 tablets together in one line, typed as 2+3 on Windows or entered as Plus loose on Android."),
+        ("02:10", "New", "Each pack unit of an item can have its own sale and purchase rate, so a box need not be exactly the piece rate times the pack size."),
+        ("02:10", "Change", "The Stock summary report shows an In packs column such as 9 STRIP 4 TAB, and a printed invoice shows the quantity and rate in the main unit under a line sold in a pack unit."),
+        ("02:10", "Safety", "An item that is not allowed to be sold in parts now refuses a bill with a half quantity. Changing the pack size of an item already used in bills asks you to confirm first, and old bills keep the pack size they were made with."),
+        ("02:05", "New", "Purchase challan: stock comes in when the challan is made, and the bill made from it does not add the stock a second time."),
+        ("02:05", "New", "Item company master with address, several emails and several phones. Pick the company in the item. Call or email a company from its card, and see company-wise expiry returns, reorder and stock."),
+        ("02:05", "New", "Restore a backup from the first screen of a new PC or phone. A backup of a company that is already in the app can be imported as a separate copy."),
+        ("02:05", "New", "Schedule drugs: a setting decides whether narcotic items can be billed without a doctor name, and it is off by default. Another setting shows a schedule badge on bill items."),
+        ("02:05", "New", "Item weight with 4 decimals, and the colour chosen for an item now tints it in the item list."),
+        ("02:05", "Change", "The ledger GST heading follows the GSTIN state, and the ledger statement prints the ledger details with a Mail to name."),
+        ("02:00", "New", "Android asks for a rating after 10 days with a card on Home. Rate opens the Google Play rating sheet, Maybe later waits 30 days and No thanks stops it. Rate Digibook stays in More."),
+        ("02:00", "Fix", "A phone connected to the Main PC now locks as soon as you return to the app after leaving it, and stays locked until the Main PC confirms."),
+        ("02:00", "Fix", "On a second PC connected to the Main PC, the PIN now signs you in as soon as it is typed, like on the Main PC."),
+    ]),
+    ("21 Dec 2026", [
+        ("12:42", "New", "Bill tags on Windows and Android with collection: record how much of each tagged bill is collected, an optional receipt is made for it in the same step, and fully collected bills show Collected and move to the bottom."),
+        ("12:42", "Safety", "A collection can no longer be more than the bill, a wrong amount can be corrected, and saving the tag never drops collected bills."),
+        ("12:42", "Fix", "The item register lists the oldest entry first with the opening stock on top, so the balance reads in order."),
+        ("12:42", "New", "Space opens and closes the calendar in a date field on Windows."),
+    ]),
+    ("19 Dec 2026", [
+        ("15:06", "New", "Prescription card on the sale form with doctor, patient and prescription number. A warning shows when it is empty, and a ledger can be blocked from scheduled drugs."),
+        ("15:06", "Change", "Every list shows the newest entry first, and the word Edit is now Modify across the app."),
+        ("15:06", "New", "Audit log on Windows opens a detail card with old and new values side by side."),
+        ("15:06", "Fix", "Changing the unit on a saved bill line converts the rate, and a purchase cannot be deleted or cut when its batch stock is already sold."),
+        ("15:06", "Change", "On the same date a ledger statement lists bills before payments and receipts."),
+    ]),
+    ("18 Dec 2026", [
+        ("16:54", "New", "Ledger groups open to show their ledgers, with a net balance and group totals."),
+        ("16:54", "New", "Item category and packing are searchable lists. Type a new one and it is kept for next time."),
+        ("16:54", "New", "A read-only Details card on every ledger and item."),
+        ("16:54", "Fix", "A typed document number that is already used now shows a clear message."),
+    ]),
     ("17 Dec 2026", [
         ("19:10", "New", "A new Plans page shows the Windows plan prices: Single is 1,199 rupees a year or 199 a month, and Multi is 2,499 a year or 299 a month. It also says that the Microsoft Store may add taxes, and that prices may change."),
         ("19:10", "New", "A clear data declaration in the Terms of use: Digibook does not collect your business data, so you keep your own backups and are responsible for the data on your devices."),
@@ -93,7 +131,7 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the latest changes", "In progress", "info", "The Windows and Android builds that carry the changes since 11 Dec are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "Android 1.5.0 and Windows 1.0.9 carry the changes since 17 Dec and are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
