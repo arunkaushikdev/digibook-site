@@ -6,16 +6,40 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "22 Dec 2026, 20:10 IST"
+UPDATED = "23 Dec 2026, 03:40 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "Android 1.5.0, Windows 1.0.9", "Pre-release, early access"),
-    ("Last update", "22 Dec 2026", "20:10 IST"),
+    ("Build", "Android 1.6.0, Windows 1.0.10", "Pre-release, early access"),
+    ("Last update", "23 Dec 2026", "03:40 IST"),
 ]
 
 FIXED = [
+    ("23 Dec 2026", [
+        ("03:40", "Release", "These changes are in Android 1.6.0 and Windows 1.0.10, which go to the stores after testing."),
+        ("03:30", "New", "Rates including or excluding GST. Set the default for the company in Settings, change it for one bill in the Rates are box, or choose it for a single line. With including GST the rate is the final price and the tax is taken out of it. With excluding GST the tax is added on top. A saved bill keeps its own choice."),
+        ("03:30", "New", "On Windows, click the MRP of a bill line and pick Excl. GST or Incl. GST for that line. On Android, use Rate is in the line form. The line shows its GST under the amount, and an item with 0 percent GST needs no choice."),
+        ("03:10", "Change", "On an including GST bill the Subtotal shows the value of goods before discount, so Subtotal less Discount plus GST gives the Total, the same way other billing software shows it."),
+        ("03:20", "New", "Help explains rates including or excluding GST with three worked examples, including a bill discount and a bill with one line of each kind."),
+        ("02:40", "New", "Settings are grouped into Invoice settings, Item settings and Sales team and delivery menus. Windows searches every setting and feature from Ctrl+K, and Android from a search box on the More tab, with the match highlighted and the way to reach it shown."),
+        ("02:25", "New", "Bill amount setting: choose whether the Amount of a bill line shows rate times quantity, after all discounts, net taxable or net amount with tax."),
+        ("02:15", "New", "Bill lines show the batch, expiry with days left, MRP and the GST of the line. Bills, details and prints show the total items and total quantity, and the line form shows the deal percent of a free quantity."),
+        ("01:55", "New", "Rate check: a warning when a sale rate is below the purchase rate or a batch rate is below the cost, with a setting to stop such a sale. The warnings stay in view while you scroll the line form."),
+        ("01:55", "New", "Optional manufacturing date on batches, switched on in Batch settings. It is asked on a purchase line, in the opening batch of an item and in stock adjustment, and it can never be after the expiry date."),
+        ("01:35", "New", "Rate-B to Rate-F can be kept for each batch on a purchase. A sale on that price list picks the rate of the batch it sells from."),
+        ("01:00", "Change", "Purchase bill: the supplier invoice number sits beside the date, the place of supply is hidden when the supplier's state is known, and on Windows the bill discount is a row in the Subtotal card. The due date is filled from the credit days of the party."),
+        ("00:35", "Change", "Item form: the unit and alternate units sit next to the item name. Print name and Store, which did nothing, are removed."),
+        ("00:10", "Change", "The ledger colour shows in the ledger list and the party note shows on the bill in that colour. The attachment size limit is one setting for the whole app."),
+    ]),
     ("22 Dec 2026", [
+        ("23:50", "New", "Documents setting for the largest file you can attach to a ledger, 5 MB by default."),
+        ("23:30", "New", "Discount master: company discounts for every party, for a group or for one party. A ledger can also carry a Bill discount and Item discount 1, 2 and 3 that apply on sale lines."),
+        ("23:00", "New", "Salesman, Transport, Route and Area masters. A ledger keeps a default salesman, transport, route and area, and each can be added from the ledger form without leaving it. The salesman shows on the sale bill and the transport on the e-way bill."),
+        ("21:40", "New", "Bill discount: a default percent for a party, taken on sale and purchase bills before tax across the lines."),
+        ("21:00", "Change", "Mail to opens filled with the ledger name and follows it until you change it. It is used in reports, statements, prints and bill lists."),
+        ("20:50", "New", "Retail and wholesale in one company: each sales type has its own bill series and price list, and the price list is saved with the bill."),
+        ("20:40", "New", "Ledger code with a check that it is unique, and search by code in the ledger list and in party pickers."),
+        ("20:35", "Change", "Ledger form: GSTIN comes first with PAN beside it, and PAN and the GST heading fill from the GSTIN. Every ledger and item field shows for every type of business, and unused tabs and fields were removed."),
         ("20:10", "New", "Windows now has Schemes, Sales types and TDS and TCS screens in Settings, to add, modify and delete them with the keyboard. The scheme price level is chosen from a list, Rate-A to Rate-F, on Windows and Android."),
         ("20:10", "New", "Check for updates on the first screen of Windows and Android, so the app can be updated before a business is set up or connected. Windows also shows it when the Main PC is not reachable."),
         ("20:10", "Change", "A scheme counts the quantity in the unit chosen on the bill line, and the free quantity is in the same unit. Stock comes off in the main unit."),
@@ -134,7 +158,7 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the latest changes", "In progress", "info", "Android 1.5.0 and Windows 1.0.9 carry the changes since 17 Dec and are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "Android 1.6.0 and Windows 1.0.10 carry the changes since 17 Dec and are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
