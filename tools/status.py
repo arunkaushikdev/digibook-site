@@ -6,16 +6,19 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "22 Dec 2026, 02:15 IST"
+UPDATED = "22 Dec 2026, 20:10 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
     ("Build", "Android 1.5.0, Windows 1.0.9", "Pre-release, early access"),
-    ("Last update", "22 Dec 2026", "02:15 IST"),
+    ("Last update", "22 Dec 2026", "20:10 IST"),
 ]
 
 FIXED = [
     ("22 Dec 2026", [
+        ("20:10", "New", "Windows now has Schemes, Sales types and TDS and TCS screens in Settings, to add, modify and delete them with the keyboard. The scheme price level is chosen from a list, Rate-A to Rate-F, on Windows and Android."),
+        ("20:10", "New", "Check for updates on the first screen of Windows and Android, so the app can be updated before a business is set up or connected. Windows also shows it when the Main PC is not reachable."),
+        ("20:10", "Change", "A scheme counts the quantity in the unit chosen on the bill line, and the free quantity is in the same unit. Stock comes off in the main unit."),
         ("02:15", "Release", "These changes are in Android 1.5.0 and Windows 1.0.9, which go to the stores after testing."),
         ("02:10", "New", "Bundles: make a kit or combo from several items, give it a fixed price or the sum of its parts, and sell it on a bill. Stock comes off every item inside the bundle. A bundle already used in a bill cannot be deleted, only marked inactive."),
         ("02:10", "New", "Price list on sale bills: every ledger keeps its default price list, and you can pick another one for a single bill. The lines follow the list you choose. New bills start from the ledger default again."),
