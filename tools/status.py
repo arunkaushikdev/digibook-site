@@ -6,16 +6,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "24 Dec 2026, 03:05 IST"
+UPDATED = "24 Dec 2026, 03:10 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
     ("Build", "Android 1.6.1, Windows 1.0.11", "Pre-release, early access"),
-    ("Last update", "24 Dec 2026", "03:05 IST"),
+    ("Last update", "24 Dec 2026", "03:10 IST"),
 ]
 
 FIXED = [
     ("24 Dec 2026", [
+        ("03:10", "Change", "Privacy Policy and Terms of Use now explain Google Drive backup: the one Drive permission, what is sent, the optional backup password, what stays on your device and how to delete backups."),
         ("02:55", "Release", "These changes are in Android 1.6.1 and Windows 1.0.11, which go to the stores after testing."),
         ("02:52", "New", "Payment narration on sale and purchase bills. It is saved with the payment of the bill and kept when the bill is saved again."),
         ("02:46", "Change", "Windows bill form: Payment, Transport and Notes are separate cards, and the repeated field labels are gone."),
