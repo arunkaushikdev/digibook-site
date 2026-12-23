@@ -6,16 +6,45 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "23 Dec 2026, 03:40 IST"
+UPDATED = "24 Dec 2026, 03:05 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "Android 1.6.0, Windows 1.0.10", "Pre-release, early access"),
-    ("Last update", "23 Dec 2026", "03:40 IST"),
+    ("Build", "Android 1.6.1, Windows 1.0.11", "Pre-release, early access"),
+    ("Last update", "24 Dec 2026", "03:05 IST"),
 ]
 
 FIXED = [
+    ("24 Dec 2026", [
+        ("02:55", "Release", "These changes are in Android 1.6.1 and Windows 1.0.11, which go to the stores after testing."),
+        ("02:52", "New", "Payment narration on sale and purchase bills. It is saved with the payment of the bill and kept when the bill is saved again."),
+        ("02:46", "Change", "Windows bill form: Payment, Transport and Notes are separate cards, and the repeated field labels are gone."),
+        ("02:39", "New", "Paid from and Received in: choose which cash or bank ledger a payment goes from or a receipt comes into, on sale and purchase bills, payments, receipts and expenses. The list shows the ledgers you made under Cash-in-Hand and Bank Accounts, and the books follow the one you pick."),
+        ("02:39", "Change", "Payments, receipts and expenses call the note field Narration."),
+        ("02:28", "Fix", "A purchase bill with 0 due days now gets the invoice date as its due date instead of an empty one."),
+        ("02:25", "Fix", "The purchase bill form on Windows opened with an error after the Due days field was added. It opens again."),
+        ("02:23", "New", "Due days on a purchase bill, up to 90. The days fill from the credit days of the supplier, and the due date is worked out from them and follows the invoice date."),
+        ("02:12", "New", "LR / GR date with the transport details of a bill."),
+        ("02:06", "New", "Transport details on every bill and document: transport, delivery by, LR / GR number, vehicle number and cases. They fill from the ledger and show on the bill and on the print. An e-way bill number already saved on the bill is kept."),
+        ("01:50", "New", "Landing cost per unit on purchases: tick the charges that belong to the cost of the goods and they are shared over the items by value or by quantity. The item details show the landing cost of each unit."),
+        ("01:38", "Change", "An other charge can be a minus amount, to deduct something."),
+        ("01:33", "Change", "Other charges can be picked from every ledger and carry no GST."),
+        ("01:27", "New", "Other charges on a bill, such as freight or cartage. Each charge picks a ledger and an amount, and they show under Total followed by the Grand total. The books post each charge to its own ledger."),
+        ("00:48", "Change", "A bill line shows the amount and the new rate after each discount step."),
+        ("00:37", "New", "Party item discounts 1, 2 and 3 run one after another on a bill line, and a second discount can be typed on the line itself."),
+        ("00:08", "New", "Purchase lines take the item discounts of the supplier."),
+    ]),
     ("23 Dec 2026", [
+        ("23:56", "Change", "Bill discount and the automatic party discounts skip service items."),
+        ("23:50", "Fix", "A service item needs no quantity on a bill line, and a missing quantity on other items now shows an error."),
+        ("23:33", "New", "The item details show the net rate and the net cost per unit, with and without GST."),
+        ("23:24", "New", "Item details while billing: a window that shows how a line is worked out, with gross, discount, GST, net rate and profit. On Windows it opens on a click or Enter on a line and Up and Down move between lines, and Ctrl+I shows a strip of it on the bill form. On Android it is a card on the line form with the code, barcode, salt, schedule and batches."),
+        ("22:52", "Fix", "Windows shows a calm error screen with details you can copy, instead of a blank page, when something goes wrong."),
+        ("22:34", "Change", "On Windows the GST heading chip of a bill sets Incl. or Excl. for every line, and each line has its own chip. Android has the same choice with Rate is on the line form. Both remember the choice for sale and purchase bills."),
+        ("21:56", "Change", "On an including GST bill the Subtotal and Discount are worked out on the value without GST, and the Subtotal is the sum of the line amounts."),
+        ("21:11", "Change", "New bills always start as including GST. The company setting for the rate and the Rates are box on a bill are removed, because the choice is on the line now."),
+        ("21:01", "New", "Restore from Google Drive on the first screen of a new PC or phone, and list the Drive backups of every company there."),
+        ("20:35", "New", "Back up to your own Google Drive and restore from it, on Windows and Android. Sign in with Google, and lock the backup with a password if you like. Windows can also delete a backup from the Drive list."),
         ("03:40", "Release", "These changes are in Android 1.6.0 and Windows 1.0.10, which go to the stores after testing."),
         ("03:30", "New", "Rates including or excluding GST. Set the default for the company in Settings, change it for one bill in the Rates are box, or choose it for a single line. With including GST the rate is the final price and the tax is taken out of it. With excluding GST the tax is added on top. A saved bill keeps its own choice."),
         ("03:30", "New", "On Windows, click the MRP of a bill line and pick Excl. GST or Incl. GST for that line. On Android, use Rate is in the line form. The line shows its GST under the amount, and an item with 0 percent GST needs no choice."),
@@ -158,7 +187,7 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the latest changes", "In progress", "info", "Android 1.6.0 and Windows 1.0.10 carry the changes since 17 Dec and are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "Android 1.6.1 and Windows 1.0.11 carry the changes since 17 Dec and are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
