@@ -6,16 +6,53 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "24 Dec 2026, 03:10 IST"
+UPDATED = "26 Dec 2026, 03:30 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "Android 1.6.1, Windows 1.0.11", "Pre-release, early access"),
-    ("Last update", "24 Dec 2026", "03:10 IST"),
+    ("Build", "Android 1.6.1, Windows 1.0.13", "Pre-release, early access"),
+    ("Last update", "26 Dec 2026", "03:30 IST"),
 ]
 
 FIXED = [
+    ("26 Dec 2026", [
+        ("03:25", "Release", "These changes are in Windows 1.0.13, which goes to the Microsoft Store after testing. Android keeps 1.6.1 until its next build."),
+        ("03:22", "Change", "The separate Expense voucher is gone. Record an expense as a payment to its ledger, such as Petrol, Rent or Salary. Old expenses turn into payments to their ledger by themselves, with the same effect on your books, and their GST becomes input GST lines. Profit and loss and the GST report read these payments, and the Expense report is removed."),
+        ("03:22", "New", "Any ledger can be the first line of a receipt or a payment, not only cash, bank, a customer or a supplier."),
+        ("03:10", "New", "A remark on each adjusted bill and on each new reference of a receipt or payment. It shows under its row in the view and on the print."),
+        ("02:51", "Change", "The view and print of a receipt or payment list the party line first, then cash or bank, then the other lines."),
+        ("02:39", "New", "Every party line of a receipt or payment can adjust its own bills or make a new reference. Alt+I opens the bills of a line on Windows."),
+        ("02:22", "New", "Money kept on account shows as a new reference on receipts and payments."),
+        ("02:15", "Change", "Deleting a bill that has receipts or payments adjusted against it now warns first instead of blocking."),
+        ("01:51", "New", "A print layout and a Receipts and payments template for vouchers. Share a receipt or a payment as a message on Android."),
+        ("01:42", "New", "Receipts and payments open in a view screen with their Dr and Cr lines and the bills settled, with Print, Share and Export."),
+        ("00:58", "New", "Receipt and payment lines: split the amount across cash, bank, discount or any ledger. Each line can be Dr or Cr and can be switched, and debit must equal credit. On Windows the lines are a table and Alt+E adds a line."),
+        ("00:33", "Safety", "No entry can be dated before the start of the current financial year or after its end. The calendar shows only that year, typed dates snap to its start, and every sale, purchase, voucher and stock entry is checked."),
+        ("00:07", "Change", "The receipts and payments list shows payment mode, narration, Received in or Paid from, and Cheque status. Windows has a Voucher settings page."),
+    ]),
+    ("25 Dec 2026", [
+        ("23:55", "New", "Receipt and payment: type the amount first, then adjust it against bills or keep it as advance. Ticked bills share the amount as you type, unticking moves it to the others, and no more bills can be ticked once everything is adjusted. Narration sits at the bottom."),
+        ("22:02", "Change", "Previous and Next stay visible at the bottom of the ledger and item forms on Windows."),
+        ("21:41", "Change", "Vouchers and Inventory have a menu tree like Bills, with list screens in the same look. The reorder button is named Order low stock items."),
+        ("17:20", "New", "Share a bill with a message from a template. On Windows the share sheet opens with the PDF attached, and a phone number is optional."),
+        ("16:09", "New", "Print templates: seven presets, a preset gallery with live preview, a designer for your own templates, logo position, bank and UPI line, and a footer note. The print window remembers the template for each kind of document and shows the right page size and margins."),
+        ("15:22", "Change", "Row actions are coloured icons everywhere, a bill asks before it is left with unsaved lines, and Windows icons are cleaner."),
+        ("14:51", "New", "The bundle name shows on the lines of a sold bundle, with a Sale setting that is on by default."),
+        ("13:09", "Change", "Bills menu as a tree with shortcuts, one bill type per list screen with stats and a status filter, and Delivery challan as its own document. The old challan is the Sale challan."),
+        ("13:33", "New", "Bill settings: choose the list columns and bill line columns for each bill group. Bill tagging, Bill amount and Rate check sit under Bill settings."),
+        ("03:15", "New", "The sale bill number has its own series, with the next number filled in and a popup when it is left empty."),
+        ("02:29", "Change", "Units are named Unit 1, Unit 2 and Unit 3. Item prices are entered per the bigger unit and batch rates follow the unit of the line. The MRP shows its unit, and the rate stays for the bigger unit whichever unit the quantity is in."),
+        ("01:09", "New", "Stock check on a sale: warn only, block, or as set on each item, which is the default. An out of stock popup opens when the quantity is typed, and a sale that goes below zero asks Save anyway."),
+        ("01:01", "New", "Item settings on one page with a hover help on every option. The item screen shows a batch table with expiry status, rates and margin, and the columns can be chosen."),
+        ("00:17", "New", "Sale bill: Due days like the purchase bill, and a Local or Central sales type picked from the party and the place of supply."),
+    ]),
     ("24 Dec 2026", [
+        ("23:55", "New", "Bundle is a set of items: picking it on a bill adds its items as normal lines, in the unit you choose. Bundles can carry free items, be kept for one party and have a valid till date. Windows has Master with Ledger, Items and Bundle, and Ctrl+F6 opens the bundles."),
+        ("22:06", "New", "TDS on a purchase bill is worked out by itself from the thresholds and the PAN rate, and the amount can be changed by hand."),
+        ("14:28", "New", "Android has an About screen with the version, privacy policy and terms, and a Create tray with Masters and Stock groups."),
+        ("14:11", "Change", "Google Drive backup is open to everyone during the free period. A backup can be deleted from the phone, and an expired Google sign-in is renewed by itself."),
+        ("12:40", "New", "A new first screen on Android with animated choices and a restore sheet."),
+        ("12:33", "Fix", "The app closed when a phone was disconnected from the Main PC. It stays open now."),
         ("03:10", "Change", "Privacy Policy and Terms of Use now explain Google Drive backup: the one Drive permission, what is sent, the optional backup password, what stays on your device and how to delete backups."),
         ("02:55", "Release", "These changes are in Android 1.6.1 and Windows 1.0.11, which go to the stores after testing."),
         ("02:52", "New", "Payment narration on sale and purchase bills. It is saved with the payment of the bill and kept when the bill is saved again."),
@@ -188,7 +225,7 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the latest changes", "In progress", "info", "Android 1.6.1 and Windows 1.0.11 carry the changes since 17 Dec and are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.13 and the next Android build carry the changes since 17 Dec and are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
