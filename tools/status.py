@@ -6,16 +6,33 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "27 Dec 2026, 17:25 IST"
+UPDATED = "28 Dec 2026, 01:57 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "Android 1.7.0, Windows 1.0.14", "Pre-release, early access"),
-    ("Last update", "27 Dec 2026", "17:25 IST"),
+    ("Build", "Android 1.8.0, Windows 1.0.15", "Pre-release, early access"),
+    ("Last update", "28 Dec 2026", "01:57 IST"),
 ]
 
 FIXED = [
+    ("28 Dec 2026", [
+        ("01:57", "Release", "These changes are in Android 1.8.0 and Windows 1.0.15, which go to the stores after testing. Android 1.8.0 also carries everything listed since 1.7.0."),
+        ("01:51", "New", "Carried forward summary in Financial year: for party balances, cash and bank, stock and GST it shows last year closing, the new opening and whether it was carried, started from zero or does not match, with buttons to the Trial balance and Balance sheet. A notification tells you for 30 days after a new year starts."),
+        ("01:46", "Fix", "Settings pages on Windows reload when you switch company, so each company shows its own financial year."),
+        ("01:33", "New", "Print and share templates for sale vouchers, purchase vouchers, credit notes and debit notes, set up like the bill templates."),
+        ("01:27", "New", "Stock reports are grouped. Current stock, Godown stock and Company stock sit with a new Stock valuation (purchase, average cost, sale and MRP value), Dump stock for items that have not sold in 30 to 365 days, Near expiry and Expired stock."),
+        ("01:21", "New", "Accounting vouchers: a sale voucher or purchase voucher with free text lines and different GST rates and no items or stock, and credit notes and debit notes with only the party, date, note number, amount and reason. The GST reports include sale and purchase vouchers."),
+        ("00:59", "Change", "A new sale challan suggests the next number from the last one you typed."),
+        ("00:47", "Change", "The sale challan asks for the customer order number by default, fills its own number and offers the system number when you leave it empty. Challan lists name the reference Challan no and the system number column System no."),
+        ("00:10", "New", "A bill lists the challans it was made from on its detail and print, and item history and the item register show the bill a challan went into."),
+    ]),
     ("27 Dec 2026", [
+        ("23:48", "New", "When you pick a party on a bill, a dialog asks about its pending challans. Sale challans can be converted together, and several purchase challans of one supplier can be billed together with the supplier locked."),
+        ("23:39", "Change", "Purchases show the supplier invoice number everywhere, with the system number kept as a reference. The purchase list has a Supplier invoice no column and search, and the number is required on a purchase bill."),
+        ("22:38", "Change", "Items with two units show stock and ledger balances in both, like 12 STRIP 5 TAB (125 TAB). The item stock ledger uses STRIP:TAB notation."),
+        ("22:16", "New", "Challan settings: supplier challan no is required, with a list column and search, and the sale challan can ask for the customer order no. A missing supplier challan no asks you to enter it or keep a draft."),
+        ("22:03", "New", "Purchase challan carries the bill discount and landing charges to the bill, and checks a batch rate below cost."),
+        ("22:00", "Change", "The separate Delivery challan document is gone. Old ones become Sale challans."),
         ("17:25", "Release", "These changes are in Android 1.7.0 and Windows 1.0.14, which go to the stores after testing. Android 1.7.0 also carries everything listed since 1.6.1."),
         ("17:15", "New", "Modify a batch from the item: a pencil icon beside the batch number opens a window to change the manufacturing and expiry month, MRP, purchase rate and Rate-A to Rate-F. The batch number can be changed too while no bill or stock entry uses the batch. Every change goes to the audit log."),
         ("16:52", "New", "Item opening works batch by batch: batch number, manufacturing and expiry month from a calendar, quantity in every unit such as STRIP and TAB, MRP, purchase rate, cost and Rate-A to Rate-F. Rates are typed per the unit you choose, a new batch starts from the rates of the item, and the history names each batch and what changed."),
@@ -243,7 +260,7 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.13 and the next Android build carry the changes since 17 Dec and are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.15 and Android 1.8.0 carry the changes since 17 Dec and are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
