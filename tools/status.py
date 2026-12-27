@@ -6,15 +6,33 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "26 Dec 2026, 03:30 IST"
+UPDATED = "27 Dec 2026, 17:25 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "Android 1.6.1, Windows 1.0.13", "Pre-release, early access"),
-    ("Last update", "26 Dec 2026", "03:30 IST"),
+    ("Build", "Android 1.7.0, Windows 1.0.14", "Pre-release, early access"),
+    ("Last update", "27 Dec 2026", "17:25 IST"),
 ]
 
 FIXED = [
+    ("27 Dec 2026", [
+        ("17:25", "Release", "These changes are in Android 1.7.0 and Windows 1.0.14, which go to the stores after testing. Android 1.7.0 also carries everything listed since 1.6.1."),
+        ("17:15", "New", "Modify a batch from the item: a pencil icon beside the batch number opens a window to change the manufacturing and expiry month, MRP, purchase rate and Rate-A to Rate-F. The batch number can be changed too while no bill or stock entry uses the batch. Every change goes to the audit log."),
+        ("16:52", "New", "Item opening works batch by batch: batch number, manufacturing and expiry month from a calendar, quantity in every unit such as STRIP and TAB, MRP, purchase rate, cost and Rate-A to Rate-F. Rates are typed per the unit you choose, a new batch starts from the rates of the item, and the history names each batch and what changed."),
+        ("16:39", "New", "Print templates for the Ledger statement and the Outstanding statement, and a message template for sharing the outstanding statement."),
+        ("16:28", "New", "Share the outstanding statement as a PDF with a message. Every printed page now ends with the line Billed with Digibook."),
+        ("16:21", "New", "Print the outstanding statement on A4 or A5, portrait or landscape. Master settings has a Ledger page to choose what it shows, including the number of bills, due date, received, amount in words, signature and only overdue bills."),
+        ("16:12", "Change", "The Outstanding window shows the bill value of an opening bill as the invoice amount and the part already paid as received."),
+        ("15:49", "New", "Opening bills with a due date: a debtor or creditor that is kept bill by bill gets its opening bills in the opening window and in the ledger form, and the Outstanding window counts overdue days from the due date."),
+        ("15:35", "New", "Opening balances of every ledger and item in one list, with the last change and a history of each change. The Books menu holds ledger books, entry books and outstanding lists, and opens with Alt+Y on Windows."),
+        ("14:40", "New", "Ledger Outstanding view with invoice amount, received, overdue days, pending, Dr or Cr after every amount, and unadjusted advances in their own list."),
+        ("14:29", "Change", "In a ledger statement, entries of one date follow the order they were made."),
+        ("14:20", "New", "A sale or purchase bill asks to adjust the advance of the party when it is saved."),
+        ("14:11", "Change", "A new sale bill starts with the next bill number filled in, and due days start at 0 so the due date is the invoice date."),
+        ("13:48", "New", "Receipt, payment, contra and journal vouchers have their own number with the next number of the series filled in. Typing your own number continues the series, and leaving it empty asks first."),
+        ("13:30", "New", "Contra and journal show the balance of each account and the balance after the entry, in green when settled, amber while some is left and red below zero."),
+        ("13:08", "Change", "Receipts are green, payments are red and part-paid dues are amber in the lists."),
+    ]),
     ("26 Dec 2026", [
         ("03:25", "Release", "These changes are in Windows 1.0.13, which goes to the Microsoft Store after testing. Android keeps 1.6.1 until its next build."),
         ("03:22", "Change", "The separate Expense voucher is gone. Record an expense as a payment to its ledger, such as Petrol, Rent or Salary. Old expenses turn into payments to their ledger by themselves, with the same effect on your books, and their GST becomes input GST lines. Profit and loss and the GST report read these payments, and the Expense report is removed."),
