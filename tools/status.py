@@ -6,16 +6,39 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "28 Dec 2026, 01:57 IST"
+UPDATED = "29 Dec 2026, 02:46 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "Android 1.8.0, Windows 1.0.15", "Pre-release, early access"),
-    ("Last update", "28 Dec 2026", "01:57 IST"),
+    ("Build", "Android 1.9.0, Windows 1.0.16", "Pre-release, early access"),
+    ("Last update", "29 Dec 2026", "02:46 IST"),
 ]
 
 FIXED = [
+    ("29 Dec 2026", [
+        ("02:46", "Release", "These changes are in Android 1.9.0 and Windows 1.0.16, which go to the stores after testing. Android 1.9.0 also carries everything listed since 1.8.0."),
+        ("02:37", "New", "Sale return challan and Purchase return challan, with their own numbers. A sale return challan brings stock back and a purchase return challan sends it out, with no change to the party balance. Return details works on them, an open challan counts against the bill, and it converts to a credit note or debit note without moving the stock again."),
+        ("02:28", "Change", "Left to return in Return details also shows the free quantity that comes along, like 10 PCS + 2."),
+        ("02:25", "New", "Debit note: return from stock. Return details finds batches that expire before a date, items or batches not sold for some days, or stock at most a quantity, with a tick for stock bought from this supplier. Tick the batches and the line window opens for each, with the rate and discount of the last purchase of that batch."),
+        ("02:16", "Change", "A debit note follows the stock rule of a sale: it cannot return more than the stock of a batch."),
+        ("02:13", "Change", "Debit note wording says supplier and bought, and starts with a batch that is in stock."),
+        ("02:05", "Change", "A credit note takes the rate and discount last sold for the batch, and they follow when the batch is changed."),
+        ("01:55", "New", "Return details button on credit and debit notes to open the window again, for example after removing the lines."),
+        ("01:31", "Fix", "The batch picked from a bill shows even when it is out of stock, and Enter on the batch no longer stops at the out of stock tick."),
+        ("01:28", "Change", "Items ticked in Return details open their line window one by one, with the batch already picked."),
+        ("01:22", "New", "A warning when a return quantity is above what is left on the bill, and the line is not saved."),
+        ("01:19", "Change", "The deal of a bill line shows in its smallest ratio, like 5 + 1."),
+        ("00:43", "New", "Return details window on credit and debit notes: return against a bill, with its items listed to tick and what is left to return on each."),
+        ("00:34", "New", "A free scheme gives the free quantity in proportion and fills the Free quantity box."),
+        ("00:24", "Change", "A credit note opens the line window as soon as an item is picked, and picks the batch last sold to the customer."),
+    ]),
     ("28 Dec 2026", [
+        ("23:54", "Change", "A credit note and a debit note fill the free quantity from the original deal."),
+        ("23:21", "Change", "Item batches: sold out batches are hidden and shown with a tick in the batch list, negative ones stay in view, and stock is shown as strip:tab."),
+        ("22:51", "Change", "A new batch on a credit note starts from the default MRP and rates of the item."),
+        ("22:32", "Change", "A warning when a return batch was never traded with the party, and discount amounts follow the quantity and unit."),
+        ("22:06", "New", "A new batch typed on a credit note asks before it is created."),
+        ("21:55", "Change", "Credit and debit note numbers are filled in, continue the last typed number, and ask when left empty. A debit note refuses a batch that is not in stock."),
         ("01:57", "Release", "These changes are in Android 1.8.0 and Windows 1.0.15, which go to the stores after testing. Android 1.8.0 also carries everything listed since 1.7.0."),
         ("01:51", "New", "Carried forward summary in Financial year: for party balances, cash and bank, stock and GST it shows last year closing, the new opening and whether it was carried, started from zero or does not match, with buttons to the Trial balance and Balance sheet. A notification tells you for 30 days after a new year starts."),
         ("01:46", "Fix", "Settings pages on Windows reload when you switch company, so each company shows its own financial year."),
@@ -260,7 +283,7 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.15 and Android 1.8.0 carry the changes since 17 Dec and are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.16 and Android 1.9.0 carry the changes since 17 Dec and are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
