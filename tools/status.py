@@ -6,16 +6,39 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "29 Dec 2026, 02:46 IST"
+UPDATED = "30 Dec 2026, 02:57 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "Android 1.9.0, Windows 1.0.16", "Pre-release, early access"),
-    ("Last update", "29 Dec 2026", "02:46 IST"),
+    ("Build", "Android 1.10.0, Windows 1.0.17", "Pre-release, early access"),
+    ("Last update", "30 Dec 2026", "02:57 IST"),
 ]
 
 FIXED = [
+    ("30 Dec 2026", [
+        ("02:57", "Release", "These changes are in Android 1.10.0 and Windows 1.0.17, which go to the stores after testing. Android 1.10.0 also carries everything listed since 1.9.0."),
+        ("02:45", "Fix", "Share on a godown page now opens the share sheet with the PDF, and Print, Export and Share follow the tab you are on."),
+        ("02:36", "New", "Godown transactions: a Transactions tab on every godown lists each movement in and out, sale, purchase, transfer, adjustment, return and Brk/Exp, with number, party, item, batch, In, Out and the running balance. Search it, pick the dates and open the bill or transfer from the row. The same list is in Reports, Stock, Godown transactions, with a Godown column and a filter."),
+        ("02:28", "Change", "Item detail: smaller stat cards, a batch table that scrolls inside a fixed height, and a stock entries table that fills the rest of the page."),
+        ("02:26", "New", "Open a stock adjustment to see it, modify it or delete it, with the same used-batch protection as a transfer. Transfers and adjustments list Created on and Last modified."),
+        ("02:09", "New", "Open a stock transfer to see its godowns, items, batches and notes, then modify or delete it. Modify keeps the number and Delete moves the stock back, and both refuse when the stock was already used in the other godown."),
+        ("02:02", "Fix", "The New transfer screen no longer crashes when it focuses the first field."),
+        ("01:51", "New", "Open an item in a godown to see its batches with expiry, quantity and value, only the share held in that godown. Negative and unbatched stock is listed too, so the batches add up to the item."),
+        ("01:39", "Fix", "Stock can no longer go below zero in a batch. A sale, adjustment, transfer or stock edit that needs more than a batch holds is refused with the batch, the stock and the quantity needed, unless negative stock is allowed in Settings."),
+        ("01:23", "New", "Breakage and expiry receive and issue, with the Scrap godown and their own number series, for stock that comes back damaged or expired and goes out to the supplier."),
+        ("01:08", "Change", "Check and repair data recreates all standard sale types, tax sections, settings, default godowns and number series, heals inactive or moved defaults, and checks bills, returns, vouchers, payments, negative stock, orphan references, owner and PIN."),
+        ("00:42", "Change", "A new company starts with a Scrap godown besides Main Godown."),
+        ("00:22", "Change", "Printed, shared and exported bills show multi unit quantities as STRIP:TAB like stock, and show the returns adjusted with the total after them."),
+    ]),
     ("29 Dec 2026", [
+        ("23:56", "New", "A purchase adjusts open purchase return challans as debit notes, and a sale adjusts open sale return challans as credit notes, showing them as R rows. Totals, due and status count the returns adjusted, and bill lists show the total after returns."),
+        ("22:15", "New", "Credit and debit notes pick pending return challans as soon as the party is chosen. Return challans take an entry number and a required challan number, and a bill must match its challan and party."),
+        ("21:50", "New", "Upload masters: upload ledgers, items and other masters from Excel or CSV with templates, an animated reading step, a preview to accept or reject each row, filters by status, a clear end screen with failed rows, and a note on which masters to upload first."),
+        ("16:36", "New", "Check and repair data: an integrity check of the saved data with safe repair, an audit trail and a warning on Home, shown with a step by step gears animation."),
+        ("14:43", "New", "Modern Home: a period board, KPI tiles, a trend line, and a pie and ring chart with details on click, with quick link shortcuts in the corner."),
+        ("14:26", "New", "Windows: change any keyboard shortcut in Settings, Keyboard, with a swap on a clash and a reset."),
+        ("13:36", "New", "Reports are grouped by kind with cards or a list, and every report has a search and column filters with live totals. New registers: party-wise, returns, receipts, payments, contra and journal, and the supplier invoice number in the purchase register."),
+        ("12:37", "Change", "A backup from a newer version of the app now warns instead of blocking, and newer backups on Google Drive are tagged."),
         ("02:46", "Release", "These changes are in Android 1.9.0 and Windows 1.0.16, which go to the stores after testing. Android 1.9.0 also carries everything listed since 1.8.0."),
         ("02:37", "New", "Sale return challan and Purchase return challan, with their own numbers. A sale return challan brings stock back and a purchase return challan sends it out, with no change to the party balance. Return details works on them, an open challan counts against the bill, and it converts to a credit note or debit note without moving the stock again."),
         ("02:28", "Change", "Left to return in Return details also shows the free quantity that comes along, like 10 PCS + 2."),
@@ -283,7 +306,7 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.16 and Android 1.9.0 carry the changes since 17 Dec and are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.17 and Android 1.10.0 carry the changes since 17 Dec and are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
