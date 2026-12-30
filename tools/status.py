@@ -6,16 +6,46 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "30 Dec 2026, 02:57 IST"
+UPDATED = "31 Dec 2026, 02:47 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
-    ("Build", "Android 1.10.0, Windows 1.0.17", "Pre-release, early access"),
-    ("Last update", "30 Dec 2026", "02:57 IST"),
+    ("Build", "Android 1.10.0, Windows 1.0.18", "Pre-release, early access"),
+    ("Last update", "31 Dec 2026", "02:47 IST"),
 ]
 
 FIXED = [
+    ("31 Dec 2026", [
+        ("02:47", "Release", "These changes are in Windows 1.0.18, which goes to the Microsoft Store after testing. Android keeps version 1.10.0 until its next store build and carries the same changes wherever they apply to a phone."),
+        ("02:39", "New", "Delete several at once: tick rows in Items, Ledgers, ledger groups, Bundles, Godowns, Item companies, Other masters, Route, Area, Salesman, Transport, Scheme, Discount master, Sales types and the ledgers of a group, then delete them together. On mobile press and hold a row. Every row follows the rules of deleting one, so a party or item with entries is kept and the list shows why."),
+        ("02:39", "Safety", "A sales type used on a bill can no longer be deleted. Mark it inactive instead."),
+        ("02:24", "Change", "Items list shows the stock number and its units in two columns, like 55:5 and STRIP:TAB, and the item export follows the same split."),
+        ("02:16", "Fix", "When returns adjusted on a bill are more than the bill, the Total and Due show the credit left, for example -186.00, instead of a wrong zero, on the bill, in its form and in the amount in words."),
+        ("02:05", "Fix", "Errors stay in view: on Windows a red bar at the bottom holds the message until you close it, and on Android the message stays on screen longer."),
+        ("02:03", "Change", "The advance window shows the amount received, besides what is still available to adjust."),
+        ("01:44", "New", "The item box lists items or bundles, with a toggle between them, so a bundle no longer mixes into the item list."),
+        ("01:35", "New", "Brk/Exp receive challan: the sale side of breakage and expiry, with its own number series, print title and menu entry. It converts to the Brk/Exp receive and is adjusted when you save the sale."),
+        ("01:27", "Change", "A line that comes from a Brk/Exp challan shows Brk/Exp and not R, which stands for a return."),
+        ("01:20", "New", "Open Brk/Exp issue challans of the supplier are offered when you save a purchase, to adjust them as a debit note."),
+        ("01:01", "New", "All ledgers: press F7 on Windows or tap the All ledgers chip on Android in the party box of a bill, to pick a ledger outside the usual customer or supplier list."),
+        ("00:42", "Change", "The stock entry of a challan turns into the entry of the bill made from it, and Brk/Exp documents carry their own name in stock entries, registers, conversions and print titles."),
+        ("00:17", "Change", "Bill detail on Windows shows Batch, Expiry and MRP columns, and the challan of every line, also on older bills."),
+    ]),
     ("30 Dec 2026", [
+        ("23:50", "Change", "Brk/Exp issue detail shows the challans it was made from, its own challan number and a green Completed."),
+        ("23:09", "Change", "Brk/Exp receive and issue carry an Entry no. and a required Challan no, with the system number shown greyed out and kept when challans are picked."),
+        ("22:41", "Change", "Check and repair data accepts Brk/Exp issue challans."),
+        ("21:48", "New", "Brk/Exp issue challan: a stage before the Brk/Exp issue, with the supplier challan number and no Godown field."),
+        ("21:34", "Change", "Stock of the Scrap godown is hidden from the batch lists of sale and other bills."),
+        ("21:16", "New", "Salt, HSN and Station are pick lists in the item and ledger forms, and F5 shows outstanding in the ledger statement."),
+        ("18:59", "New", "Price list reports: whole, company wise, salt wise and category wise."),
+        ("18:55", "New", "Supplier vs company and Company vs supplier purchase reports."),
+        ("18:39", "New", "Ease of GST: update the GST rate and HSN of many items, and the GSTIN and type of many parties, in one screen."),
+        ("18:24", "New", "Shortage report: whole, supplier wise and company wise."),
+        ("18:19", "New", "Other masters: salt, category, HSN and station lists with rename and delete, showing how many items or ledgers use each."),
+        ("18:03", "New", "Windows keyboard, phase 2 and 3: F2 new, F3 modify, F4 open, F5 search, F10 filter and Delete on lists, an item popup, batch details and register, and search modes."),
+        ("17:42", "New", "Windows keyboard: a default key set with Master, Transaction, Accounts, Books and Stock menus and direct keys, with the classic set still available."),
+        ("17:25", "Change", "Every item quantity is shown in the colon format, like 55:5 for strips and tablets."),
         ("02:57", "Release", "These changes are in Android 1.10.0 and Windows 1.0.17, which go to the stores after testing. Android 1.10.0 also carries everything listed since 1.9.0."),
         ("02:45", "Fix", "Share on a godown page now opens the share sheet with the PDF, and Print, Export and Share follow the tab you are on."),
         ("02:36", "New", "Godown transactions: a Transactions tab on every godown lists each movement in and out, sale, purchase, transfer, adjustment, return and Brk/Exp, with number, party, item, batch, In, Out and the running balance. Search it, pick the dates and open the bill or transfer from the row. The same list is in Reports, Stock, Godown transactions, with a Godown column and a filter."),
@@ -306,7 +336,7 @@ FIXED = [
 ]
 
 PENDING = [
-    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.17 and Android 1.10.0 carry the changes since 17 Dec and are being tested before they go to the stores."),
+    ("Store updates with the latest changes", "In progress", "info", "Windows 1.0.18 and Android 1.10.0 carry the changes since 17 Dec and are being tested before they go to the stores."),
     ("Dot matrix and label printers", "Planned", "warn", "Printing straight to dot matrix, barcode label and receipt printers in their own commands is being built. Today Windows prints through the printer driver."),
     ("Windows subscription plans", "In progress", "info", "Single and Multi PC plans, yearly and monthly, are set up in the Microsoft Store and are being tested. The free period runs until 30 April 2027."),
     ("Play Store internal testing", "In progress", "info", "Signing is ready. The first release bundle is being uploaded for testers."),
