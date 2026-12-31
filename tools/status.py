@@ -6,16 +6,30 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://arunkaushikdev.github.io/digibook-site/"
 PLAY_URL = ""
 MS_URL = "https://apps.microsoft.com/detail/9NNS3ZCMTNHG"
-UPDATED = "31 Dec 2026, 02:47 IST"
+UPDATED = "31 Dec 2026, 13:45 IST"
 
 SUMMARY = [
     ("Platform", "Android and Windows", "Windows app is on the Microsoft Store"),
     ("Build", "Android 1.10.0, Windows 1.0.18", "Pre-release, early access"),
-    ("Last update", "31 Dec 2026", "02:47 IST"),
+    ("Last update", "31 Dec 2026", "13:45 IST"),
 ]
 
 FIXED = [
     ("31 Dec 2026", [
+        ("13:40", "New", "Alert tone: on Android, pick the alert tone from the list of tones on your phone, inside the app. The chosen tone plays for new alerts and the daily summary, and its name is shown."),
+        ("13:36", "New", "A small banner slides in at the top when a new alert arrives, on any screen. Tap it to open the alerts. Several alerts show as one banner, a second banner waits 15 seconds, and nothing shows while the app is in the background or locked."),
+        ("13:30", "New", "On Android, the bell on Home is filled while alerts are unread and swings when a new one arrives. An optional alert sound with the alert on the lock screen is off by default and is switched on in the alert settings."),
+        ("13:19", "Change", "Save stays off until the fields a form needs are filled, in every form on Android, such as a bill, a payment, a voucher, a ledger, an item or a master."),
+        ("13:10", "Fix", "The close button of slide up sheets works again on Android."),
+        ("13:04", "Change", "Home on Android shows its key figures in compact cards with the change against the previous period, or the overdue amount."),
+        ("12:58", "New", "Privacy and Typing in Android settings. Privacy hides the app content in screenshots and in the recent apps list. Typing sets the capital letters for names."),
+        ("12:35", "Change", "Icon tiles on Android have a soft border in their own colour."),
+        ("11:54", "Change", "Check and repair data also covers the dates and licences that alerts depend on."),
+        ("11:42", "Change", "Home on Android has a fixed top with a green gradient. The Sales card is a deep green with the amount counting up, and the charts below reveal themselves as they come into view. The motion stops when the phone has Reduce motion on."),
+        ("03:10", "Change", "Messages on Android use the Digibook dialogs everywhere, not the phone alert."),
+        ("03:02", "Change", "The item packing shows after the item name everywhere on Android."),
+        ("02:52", "Change", "When you delete several rows on Android, rows that cannot be deleted are checked first and the Delete button is not offered for them."),
+        ("00:04", "Change", "Alert settings open from the header of Notifications on Android, with a corrected icon and card."),
         ("02:47", "Release", "These changes are in Windows 1.0.18, which goes to the Microsoft Store after testing. Android keeps version 1.10.0 until its next store build and carries the same changes wherever they apply to a phone."),
         ("02:39", "New", "Delete several at once: tick rows in Items, Ledgers, ledger groups, Bundles, Godowns, Item companies, Other masters, Route, Area, Salesman, Transport, Scheme, Discount master, Sales types and the ledgers of a group, then delete them together. On mobile press and hold a row. Every row follows the rules of deleting one, so a party or item with entries is kept and the list shows why."),
         ("02:39", "Safety", "A sales type used on a bill can no longer be deleted. Mark it inactive instead."),
