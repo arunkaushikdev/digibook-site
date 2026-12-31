@@ -523,6 +523,8 @@ input, select, textarea { font-size: 16px; }
 @media (max-width: 720px) { .plans { grid-template-columns: 1fr; max-width: 420px; } }
 .decl { border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); padding: 20px 22px; }
 .decl p + p, .decl p + ul, .decl ul + p { margin-top: 12px; }
+.decl--key { background: #fff6d1; border-color: #8a6a00; }
+.decl--key strong { background: #ffe680; padding: 0 3px; border-radius: 3px; }
 
 .plan-save { display: grid; gap: 6px; justify-items: center; margin-top: 14px; }
 .plan-badge { display: inline-flex; gap: 6px; align-items: baseline; padding: 5px 14px; border-radius: 99px; background: var(--green-soft); color: var(--green-ink); font-size: 14.5px; font-weight: 600; }
